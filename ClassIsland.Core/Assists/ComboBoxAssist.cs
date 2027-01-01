@@ -7,7 +7,6 @@ using Avalonia.LogicalTree;
 using Avalonia.VisualTree;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Controls;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Assists;
 
@@ -65,7 +64,7 @@ public class ComboBoxAssist
         }
 
         control.ApplyTemplate();
-        var popup = control.GetTemplateChildren().OfType<Popup>()
+        var popup = control.GetTemplateDescendants().OfType<Popup>()
             .FirstOrDefault(x => x.Name == "PART_Popup" && x.TemplatedParent == control);
         var contentHost = popup?.Child?.GetLogicalDescendants().OfType<Border>()
             .FirstOrDefault(x => x.Name == "PopupBorder");
@@ -92,8 +91,8 @@ public class ComboBoxAssist
 
         return control.GetVisualAncestors().Select(ancestor => ancestor switch
         {
-            FASettingsExpanderItem { Content: string content } => content,
-            FASettingsExpander { Header: string header } => header,
+            SettingsExpanderItem { Content: string content } => content,
+            SettingsExpander { Header: string header } => header,
             _ => null
         }).FirstOrDefault(title => !string.IsNullOrEmpty(title));
     }

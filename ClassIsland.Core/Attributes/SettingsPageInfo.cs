@@ -1,6 +1,6 @@
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Enums.SettingsWindow;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Attributes;
 
@@ -15,9 +15,9 @@ public class SettingsPageInfo : Attribute
 
     public string Name { get; } = "";
     public string Id { get; } = "";
-    public FAIconSource? UnSelectedIconSource =>
+    public IconSource? UnSelectedIconSource =>
         IconExpressionHelper.TryParseOrNull(_unSelectedIconExpression);
-    public FAIconSource? SelectedIconSource =>
+    public IconSource? SelectedIconSource =>
         IconExpressionHelper.TryParseOrNull(_selectedIconExpression);
     public string UnSelectedBitmapUri { get; } = "";
     public string SelectedBitmapUri { get; } = "";

@@ -1,8 +1,8 @@
 ﻿namespace ClassIsland.Core.Attributes;
 
 
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 /// <summary>
 /// 代表认证提供方信息。
@@ -26,7 +26,7 @@ public class AuthorizeProviderInfo(string id, string name, string iconExpression
     /// <summary>
     /// 此认证提供方的图标
     /// </summary>
-    public FAIconSource? IconSource { get; } = IconExpressionHelper.TryParseOrNull(iconExpression);
+    public IconSource? IconSource { get; } = IconExpressionHelper.TryParseOrNull(iconExpression);
 
     /// <summary>
     /// 认证提供方类型

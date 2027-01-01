@@ -1,6 +1,5 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
         xmlns:ci="http://classisland.tech/schemas/xaml/core">
     <Styles.Resources>
         <Thickness x:Key="AppBarButtonTextLabelOnRightMargin">8 18 12 10</Thickness>
@@ -22,7 +21,7 @@
     </Design.PreviewWith>
 
     <!-- Add Styles Here -->
-    <Style Selector="controls|FANavigationViewItem TextBlock,
+    <Style Selector="ci|NavigationViewItem TextBlock,
                      ToggleSwitch TextBlock,
                      CheckBox TextBlock,
                      ListBoxItem TextBlock,
@@ -38,12 +37,12 @@
         <Setter Property="Margin" Value="0 1.5 0 -1.5"/>
     </Style>
     
-    <Style Selector="controls|FAIconSourceElement.repair-fontsize :is(controls|FAFontIcon)">
+    <Style Selector="ci|IconSourceElement.repair-fontsize :is(ci|FontIcon)">
         <Setter Property="ci:IconSourceElementFontIconAssist.IsFontSizeRepaired" Value="True"/>
-        <Setter Property="FontSize" Value="{Binding $parent[controls:FAIconSourceElement].(TextElement.FontSize)}"/>
+        <Setter Property="FontSize" Value="{Binding $parent[ci:IconSourceElement].(TextElement.FontSize)}"/>
     </Style>
     
-    <Style Selector="controls|FAIconSourceElement :is(controls|FAFontIcon)">
+    <Style Selector="ci|IconSourceElement :is(ci|FontIcon)">
         <Setter Property="Margin" Value="0 -1.5 0 -1.5"/>
     </Style>
     

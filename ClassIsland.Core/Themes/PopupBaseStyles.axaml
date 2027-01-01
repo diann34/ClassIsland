@@ -1,7 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:ci="http://classisland.tech/schemas/xaml/core"
-        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia">
+        xmlns:ci="http://classisland.tech/schemas/xaml/core">
     <Design.PreviewWith>
         <Border Padding="20">
             <!-- Add Controls for Previewer Here -->
@@ -116,14 +115,14 @@
                                        HorizontalAlignment="Right"
                                        VerticalAlignment="Center" />
 
-                            <controls:FASymbolIcon Name="PART_ChevronPath"
-                                                   Height="16"
-                                                   Symbol="ChevronRight"
-                                                   Margin="{DynamicResource MenuFlyoutItemChevronMargin}"
-                                                   VerticalAlignment="Center"
-                                                   Grid.Column="4"
-                                                   FontSize="18"
-                                                   Foreground="{DynamicResource MenuFlyoutSubItemChevron}" />
+                            <ci:FluentIcon Name="PART_ChevronPath"
+                                           Height="16"
+                                           Glyph="{x:Static ci:FluentIcons.ChevronRightRegular}"
+                                           Margin="{DynamicResource MenuFlyoutItemChevronMargin}"
+                                           VerticalAlignment="Center"
+                                           Grid.Column="4"
+                                           FontSize="14"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                         </Grid>
                     </Border>
 
@@ -159,107 +158,6 @@
         </Setter>
     </Style>
 
-    <Style Selector="controls|FAMenuFlyoutPresenter">
-        <Setter Property="Template">
-            <ControlTemplate>
-                <ci:PopupAcrylicMaterialControl
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    FallbackBrush="{TemplateBinding Background}">
-                    <Border Name="LayoutRoot"
-                            Background="{x:Null}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            BackgroundSizing="InnerBorderEdge"
-                            Padding="{DynamicResource FlyoutBorderThemePadding}"
-                            CornerRadius="{TemplateBinding CornerRadius}">
-                        <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-                                      VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
-                                      Margin="{TemplateBinding Padding}">
-                            <ItemsPresenter Name="PART_ItemsPresenter"
-                                            ItemsPanel="{TemplateBinding ItemsPanel}"
-                                            KeyboardNavigation.TabNavigation="Continue"
-                                            Grid.IsSharedSizeScope="True" />
-                        </ScrollViewer>
-                    </Border>
-                </ci:PopupAcrylicMaterialControl>
-            </ControlTemplate>
-        </Setter>
-    </Style>
-
-    <Style Selector="controls|FACommandBarFlyoutCommandBar">
-        <Setter Property="Template">
-            <ControlTemplate>
-                <ci:PopupAcrylicMaterialControl
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    FallbackBrush="{TemplateBinding Background}">
-                    <Border Name="LayoutRoot"
-                            Background="{x:Null}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding CornerRadius}">
-                        <Border.Styles>
-                            <Style Selector="controls|FACommandBarButton">
-                                <Setter Property="Theme" Value="{StaticResource CommandBarFlyoutButtonStyle}" />
-                            </Style>
-                            <Style Selector="controls|FACommandBarToggleButton">
-                                <Setter Property="Theme" Value="{StaticResource CommandBarFlyoutToggleButtonStyle}" />
-                            </Style>
-                        </Border.Styles>
-                        <StackPanel>
-                            <Grid Name="ContentRoot" KeyboardNavigation.TabNavigation="Once">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" MinWidth="3" />
-                                </Grid.ColumnDefinitions>
-
-                                <ItemsControl Name="PrimaryItemsControl"
-                                              Height="40"
-                                              Margin="3 3 0 3"
-                                              HorizontalAlignment="Left">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <StackPanel Orientation="Horizontal" />
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                </ItemsControl>
-
-                                <Button Name="MoreButton"
-                                        Foreground="{TemplateBinding Foreground}"
-                                        Grid.Column="1"
-                                        Theme="{StaticResource CBFlyoutEllipsisButton}">
-                                    <controls:FASymbolIcon Symbol="More"
-                                                           FontSize="24"
-                                                           Height="{StaticResource AppBarExpandButtonCircleDiameter}"
-                                                           Name="EllipsisIcon" />
-                                </Button>
-
-                                <Border Name="OpenBorder"
-                                        Grid.ColumnSpan="2"
-                                        VerticalAlignment="Stretch"
-                                        IsHitTestVisible="False"
-                                        CornerRadius="{DynamicResource ControlCornerRadius}" />
-                            </Grid>
-
-                            <Border Name="OverflowLayoutRoot"
-                                    CornerRadius="{DynamicResource ControlCornerRadius}"
-                                    IsVisible="False">
-                                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-                                    <controls:FACommandBarOverflowPresenter
-                                        Name="SecondaryItemsControl"
-                                        CornerRadius="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius, Converter={StaticResource BottomCornerRadiusFilterConverter}}"
-                                        BorderBrush="Transparent"
-                                        BorderThickness="1 0 1 1"
-                                        Theme="{StaticResource CBFlyoutPresenterStyle}"
-                                        KeyboardNavigation.TabNavigation="Once" />
-                                </ScrollViewer>
-                            </Border>
-                        </StackPanel>
-                    </Border>
-                </ci:PopupAcrylicMaterialControl>
-            </ControlTemplate>
-        </Setter>
-    </Style>
-
     <Style Selector="ComboBox">
         <Setter Property="ci:ComboBoxAssist.UseDrawer" Value="False"/>
         <Setter Property="Template">
@@ -280,7 +178,7 @@
                                 Grid.ColumnSpan="2"
                                 BorderThickness="{DynamicResource ComboBoxBackgroundBorderThicknessFocused}"
                                 Opacity="0"
-                                Background="{DynamicResource ComboBoxBackgroundFocused}"
+                                Background="{DynamicResource ControlFillColorInputActiveBrush}"
                                 BorderBrush="{DynamicResource ComboBoxBackgroundBorderBrushFocused}" />
 
                         <Border Name="Pill"
@@ -339,18 +237,17 @@
                                 IsVisible="False"
                                 HorizontalAlignment="Right" />
 
-                        <controls:FAFontIcon Name="DropDownGlyph"
-                                             Foreground="{DynamicResource ComboBoxDropDownGlyphForeground}"
-                                             MinHeight="{DynamicResource ComboBoxMinHeight}"
-                                             Grid.Row="1"
-                                             Grid.Column="1"
-                                             IsHitTestVisible="False"
-                                             Margin="0 0 14 0"
-                                             FontFamily="{DynamicResource SymbolThemeFontFamily}"
-                                             FontSize="12"
-                                             Glyph="&#xE70D;"
-                                             HorizontalAlignment="Right"
-                                             VerticalAlignment="Center" />
+                        <ci:FluentIcon Name="DropDownGlyph"
+                                       Foreground="{DynamicResource ComboBoxDropDownGlyphForeground}"
+                                       MinHeight="{DynamicResource ComboBoxMinHeight}"
+                                       Grid.Row="1"
+                                       Grid.Column="1"
+                                       IsHitTestVisible="False"
+                                       Margin="0 0 14 0"
+                                       FontSize="12"
+                                       Glyph="{x:Static ci:FluentIcons.ChevronDownRegular}"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
 
                         <Popup Name="PART_Popup"
                                WindowManagerAddShadowHint="False"

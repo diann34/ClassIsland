@@ -1,10 +1,9 @@
 using Avalonia;
 using ClassIsland.Core.Icons;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls;
 
-public class FluentIcon : FAFontIcon
+public class FluentIcon : FontIcon
 {
     public static readonly StyledProperty<FluentIconKind?> IconProperty =
         AvaloniaProperty.Register<FluentIcon, FluentIconKind?>(nameof(Icon));

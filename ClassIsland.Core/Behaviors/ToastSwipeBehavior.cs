@@ -13,7 +13,6 @@ using Avalonia.Xaml.Interactivity;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Controls;
 using ClassIsland.Core.Models.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Behaviors;
 
@@ -124,7 +123,7 @@ public class ToastSwipeBehavior : StyledElementBehavior<Border>
         {
             if (visual == _message?.ActionContent ||
                 visual is Button or TextBox or SelectingItemsControl or RangeBase or Thumb or SelectableTextBlock ||
-                visual is InputElement { Focusable: true } and not FAInfoBar)
+                visual is InputElement { Focusable: true } and not InfoBar)
             {
                 return true;
             }

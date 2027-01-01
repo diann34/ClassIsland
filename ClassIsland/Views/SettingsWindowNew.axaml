@@ -10,8 +10,6 @@
           xmlns:commands="http://classisland.tech/schemas/xaml/core"
           xmlns:ui="clr-namespace:ClassIsland.Controls.UI"
           xmlns:input="clr-namespace:Avalonia.Labs.Input;assembly=Avalonia.Labs.CommandManager"
-          xmlns:controls3="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
-          xmlns:windowing="clr-namespace:FluentAvalonia.UI.Windowing;assembly=FluentAvalonia"
           d:DataContext="{d:DesignInstance local:SettingsWindowNew}"
           mc:Ignorable="d"
           Header="应用设置" HostHeight="550" HostWidth="1240"
@@ -209,20 +207,20 @@
                     <Setter Property="Opacity" Value="0"/>
                 </Style>
             </Grid.Styles>
-            <controls3:FANavigationView Grid.Row="1" 
-                                        x:Name="NavigationView"
-                                        PaneDisplayMode="Auto" 
-                                        IsSettingsVisible="False"
-                                        MenuItems="{Binding ViewModel.NavigationViewItems, Mode=OneWay}"
-                                        ItemInvoked="NavigationView_OnItemInvoked"
-                                        BackRequested="NavigationView_OnBackRequested"
-                                        Loaded="Control_OnLoaded"
-                                        OpenPaneLength="283">
-                <controls3:FANavigationView.Styles>
-                    <Style Selector="controls3|FANavigationView#NavigationView:minimal">
+            <controls:NavigationView Grid.Row="1"
+                                     x:Name="NavigationView"
+                                     PaneDisplayMode="Auto"
+                                     IsSettingsVisible="False"
+                                     MenuItems="{Binding ViewModel.NavigationViewItems, Mode=OneWay}"
+                                     ItemInvoked="NavigationView_OnItemInvoked"
+                                     BackRequested="NavigationView_OnBackRequested"
+                                     Loaded="Control_OnLoaded"
+                                     OpenPaneLength="283">
+                <controls:NavigationView.Styles>
+                    <Style Selector="controls|NavigationView#NavigationView:minimal">
                         <Setter Property="IsPaneToggleButtonVisible" Value="False"/>
                     </Style>
-                </controls3:FANavigationView.Styles>
+                </controls:NavigationView.Styles>
                 <!-- 页面内容 -->
                 <controls:DrawerHost IsDrawerOpen="{Binding ViewModel.IsDrawerOpen, Mode=TwoWay}"
                            DrawerPlacement="Right"
@@ -278,7 +276,7 @@
                         </NavigationPage>
                     </Grid>
                 </controls:DrawerHost>
-            </controls3:FANavigationView>
+            </controls:NavigationView>
             
         </Grid>
         

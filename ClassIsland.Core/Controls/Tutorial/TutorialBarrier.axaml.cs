@@ -10,7 +10,6 @@ using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.Tutorial;
 using ClassIsland.Core.Models.UI;
 using ClassIsland.Shared;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls.Tutorial;
 
@@ -153,7 +152,7 @@ public class TutorialBarrier : ContentControl
             Message = "教学正在进行中，等当前段落教学结束后再使用此功能吧。",
             ActionContent = hyperlinkButton,
             Duration = TimeSpan.FromSeconds(5),
-            Severity = FAInfoBarSeverity.Warning
+            Severity = InfoBarSeverity.Warning
         };
         hyperlinkButton.Click += (sender, args) =>
         {

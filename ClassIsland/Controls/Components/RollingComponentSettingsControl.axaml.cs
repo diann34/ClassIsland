@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Controls.Ruleset;
 using System;
@@ -10,7 +11,6 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using ClassIsland.Models.ComponentSettings;
 using ClassIsland.Services;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Controls.Components;
 
@@ -52,7 +52,7 @@ public partial class RollingComponentSettingsControl : ComponentBase<RollingComp
         OpenDrawer("RulesetControl");
     }
 
-    private void ButtonCloseWarningTip_OnClick(FAInfoBar infoBar, EventArgs args)
+    private void ButtonCloseWarningTip_OnClick(object? sender, RoutedEventArgs args)
     {
         SettingsService.Settings.IsRollingComponentWarningVisible = false;
     }

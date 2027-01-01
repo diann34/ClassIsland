@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using System.IO;
 using System.Net.Mime;
@@ -15,7 +16,6 @@ using ClassIsland.Shared;
 using ClassIsland.Shared.Enums;
 using ClassIsland.ViewModels.SettingsPages;
 using DynamicData.Binding;
-using FluentAvalonia.UI.Controls;
 using ReactiveUI;
 
 namespace ClassIsland.Views.SettingPages;
@@ -142,12 +142,12 @@ public partial class UpdateSettingsPage : SettingsPageBase
         await ViewModel.UpdateService.ExtractUpdateAsync();
     }
 
-    private void InfoBarError_OnCloseButtonClick(FAInfoBar sender, EventArgs args)
+    private void InfoBarError_OnCloseButtonClick(object? sender, RoutedEventArgs args)
     {
         ViewModel.UpdateService.NetworkErrorException = null;
     }
     
-    private void InfoBarDeployError_OnCloseButtonClick(FAInfoBar sender, EventArgs args)
+    private void InfoBarDeployError_OnCloseButtonClick(object? sender, RoutedEventArgs args)
     {
         ViewModel.UpdateService.DeployErrorException = null;
     }

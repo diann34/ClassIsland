@@ -5,7 +5,6 @@
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
         xmlns:ui="clr-namespace:ClassIsland.Controls.UI;assembly=ClassIsland"
         xmlns:views="clr-namespace:ClassIsland.Views"
-        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
         xmlns:system="clr-namespace:System;assembly=System.Runtime"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="ClassIsland.Controls.UI.WindowViewHost"
@@ -61,8 +60,8 @@
                         <Setter Property="CornerRadius" Value="0"/>
                         <Setter Property="Width" Value="48"/>
                         <Setter Property="ToolTip.Tip" Value="返回"/>
-                        <Style Selector="^ controls|FAIconSourceElement">
-                            <Setter Property="IconSource" Value="{ci:FluentIconSource {ci:FI ArrowLeftRegular}, FontSize=16}"/>
+                        <Style Selector="^ ci|FluentIcon#PART_BackButtonDefaultIcon">
+                            <Setter Property="FontSize" Value="16"/>
                             <Setter Property="Height" Value="20"/>
                         </Style>
                     </Style>
@@ -102,7 +101,7 @@
                 </Style>
                 
                 <Style Selector="^[IsActive=False] NavigationPage#NavigationPage">
-                    <Style Selector="^ /template/ ContentPresenter#PART_Header, ^ /template/ Button#PART_BackButton controls|FAIconSourceElement">
+                    <Style Selector="^ /template/ ContentPresenter#PART_Header, ^ /template/ Button#PART_BackButton ci|FluentIcon#PART_BackButtonDefaultIcon">
                         <Setter Property="TextElement.Foreground" Value="{DynamicResource TitleBarForegroundInactive}"/>
                     </Style>   
                 </Style>

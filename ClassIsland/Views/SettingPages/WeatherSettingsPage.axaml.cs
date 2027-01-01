@@ -14,7 +14,6 @@ using ClassIsland.Core.Models.Weather;
 using ClassIsland.Services;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels.SettingsPages;
-using FluentAvalonia.UI.Controls;
 using Microsoft.Extensions.Logging;
 
 namespace ClassIsland.Views.SettingPages;

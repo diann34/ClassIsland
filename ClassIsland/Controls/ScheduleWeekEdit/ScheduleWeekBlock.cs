@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using Avalonia;
 using Avalonia.Animation;
@@ -9,7 +10,6 @@ using Avalonia.Media;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Models;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Controls.ScheduleWeekEdit;
 
@@ -48,7 +48,7 @@ public sealed class ScheduleWeekBlock : TemplatedControl
     private TextBlock? _subjectLabel;
     private string? _subjectColorHex;
     private string? _subjectIconExpression;
-    private FAIconSource? _subjectIconSource;
+    private IconSource? _subjectIconSource;
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -106,7 +106,7 @@ public sealed class ScheduleWeekBlock : TemplatedControl
         inlines.Clear();
         if (_subjectIconSource != null)
         {
-            var icon = new FAIconSourceElement
+            var icon = new IconSourceElement
             {
                 IconSource = _subjectIconSource,
                 Width = 14,

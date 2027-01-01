@@ -1,10 +1,10 @@
 using System.Collections.ObjectModel;
 using System.Text.Json.Serialization;
 using ClassIsland.Core.Abstractions.Models;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Enums.Tutorial;
 using ClassIsland.Core.Helpers.UI;
 using CommunityToolkit.Mvvm.ComponentModel;
-using FluentAvalonia.UI.Controls;
 using MoonSharp.Interpreter;
 
 namespace ClassIsland.Core.Models.Tutorial;
@@ -34,7 +34,7 @@ public partial class TutorialSentence : ObservableObject, IXmlnsAttached
     /// <summary>
     /// 语句图标
     /// </summary>
-    [JsonIgnore] public FAIconSource? IconSource => IconExpressionHelper.TryParseOrNull(IconExpression);
+    [JsonIgnore] public IconSource? IconSource => IconExpressionHelper.TryParseOrNull(IconExpression);
 
     /// <summary>
     /// 语句头图
@@ -128,7 +128,7 @@ public partial class TutorialSentence : ObservableObject, IXmlnsAttached
     /// 教学提示拜访位置
     /// </summary>
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-    [ObservableProperty] private FATeachingTipPlacementMode _placementMode;
+    [ObservableProperty] private TeachingTipPlacementMode _placementMode;
     
     [ObservableProperty] private IDictionary<string, string> _xmlns = new Dictionary<string, string>();
 }

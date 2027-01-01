@@ -1,71 +1,63 @@
-// Source: https://github.com/amwx/FluentAvalonia/blob/a03fd9e02645c16ef0ebe7bb0266480eeb97871f/src/FluentAvalonia/UI/Controls/CommandBarFlyout/FATextCommandBarFlyout.cs
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Input.Platform;
 using Avalonia.VisualTree;
 using ClassIsland.Core.Assists;
-using FluentAvalonia.UI.Controls;
-using FluentAvalonia.UI.Input;
+using ClassIsland.Core.Icons;
 
 namespace ClassIsland.Core.Controls;
 
 /// <summary>
 /// A text editing command bar flyout that presents its commands horizontally in touch mode.
 /// </summary>
-public class TouchTextCommandBarFlyout : FACommandBarFlyout
+public class TouchTextCommandBarFlyout : PopupFlyoutBase
 {
     private const double TextAnchorMargin = 8;
+    private readonly CommandBar _commandBar;
+    private Dictionary<TextControlButtons, ICommandBarElement>? _buttons;
+    private WeakReference<Control>? _targetLocal;
 
     public TouchTextCommandBarFlyout()
     {
-        // Moving FATextCommandBarFlyout's generated commands from secondary to primary after the
-        // template has been applied confuses FACommandBar's dynamic-overflow bookkeeping: its
-        // overflow separator is removed and the next measure tries to move it from index -1.
-        // The text flyout has at most six compact icon commands, so it does not need overflow.
-        _commandBar.IsDynamicOverflowEnabled = false;
-        Opening += (_, __) =>
+        _commandBar = new CommandBar
         {
-            UpdateButtons();
+            DefaultLabelPosition = CommandBarDefaultLabelPosition.Collapsed,
+            IsDynamicOverflowEnabled = false
         };
-
-        Opened += (_, __) =>
-        {
-            OnOpened();
-        };
+        Opening += (_, _) => UpdateButtons();
+        Opened += (_, _) => OnFlyoutOpened();
     }
 
-    private new void OnOpened()
+    public IList<ICommandBarElement> PrimaryCommands => _commandBar.PrimaryCommands;
+
+    public IList<ICommandBarElement> SecondaryCommands => _commandBar.SecondaryCommands;
+
+    protected override Control CreatePresenter() =>
+        new FlyoutPresenter
+        {
+            Padding = new Thickness(2),
+            Content = _commandBar
+        };
+
+    private void OnFlyoutOpened()
     {
-        _targetLocal = new WeakReference<Control>(Target);
+        if (Target != null)
+        {
+            _targetLocal = new WeakReference<Control>(Target);
+        }
 
-        // If there aren't any primary commands and we aren't opening expanded,
-        // or if there are just no commands at all, then we'll have literally no UI to show. 
-        // We'll just close the flyout in that case - nothing should be opening us
-        // in this state anyway, but this makes sure we don't have a light-dismiss layer
-        // with nothing visible to light dismiss.
-
-        bool isStandard = ShowMode == FlyoutShowMode.Standard;
-
-
-        if (PrimaryCommands.Count == 0 &&
-            (SecondaryCommands.Count == 0) || (!_commandBar.IsOpen && !isStandard))
+        var isStandard = ShowMode == FlyoutShowMode.Standard;
+        if ((PrimaryCommands.Count == 0 && SecondaryCommands.Count == 0) ||
+            (PrimaryCommands.Count == 0 && !_commandBar.IsOpen && !isStandard))
         {
             Hide();
+            return;
         }
+
         _commandBar.IsOpen = false;
-    }
-
-    private void InitializeButtonWithUICommand(Button b,
-        FAXamlUICommand command, Action executeFunc)
-    {
-        // WinUI collects the event token for revoking later, but never actually does
-        // This should be ok because the button is tied to the TextCommandBarFlyout
-        // so it's only created once and we shouldn't leak
-        command.ExecuteRequested += (_, __) => { executeFunc(); };
-
-        b.Command = command;
     }
 
     private void UpdateButtons()
@@ -75,384 +67,186 @@ public class TouchTextCommandBarFlyout : FACommandBarFlyout
 
         var buttonsToAdd = GetButtonsToAdd();
 
-        void addButtonToCommandsIfPresent(TextControlButtons buttonType, IList<IFACommandBarElement> commandsList)
+        void AddIfPresent(TextControlButtons buttonType, IList<ICommandBarElement> list)
         {
             if ((buttonsToAdd & buttonType) != TextControlButtons.None)
             {
-                commandsList.Add(GetButton(buttonType));
+                list.Add(GetButton(buttonType));
             }
         }
 
-        // No RichTextBox yet, so skipping this - Bold/Italic/Underline not supported yet
-        //void addRichEditButtonToCommandsIfPresent(TextControlButtons buttonType, 
-        //	IList<ICommandBarElement> commandsList, bool getIsChecked)
-        //{
-        //	if ((buttonsToAdd & buttonType) != TextControlButtons.None)
-        //	{
-        //		//TODO
-        //	}
-        //}
+        AddIfPresent(TextControlButtons.Cut, PrimaryCommands);
+        AddIfPresent(TextControlButtons.Copy, PrimaryCommands);
+        AddIfPresent(TextControlButtons.Paste, PrimaryCommands);
 
-        // We don't have proofing flyouts, so skip that
-
-        // We don't have FlyoutBase.InputDevicePrefersPrimaryCommands
-        // So we'll always load Cut/Copy/Paste into Secondary
-        // TODO_v2: We can implement InputDevicePrefersPrimaryCommands - pretty much that's touch
-        addButtonToCommandsIfPresent(TextControlButtons.Cut, PrimaryCommands);
-        addButtonToCommandsIfPresent(TextControlButtons.Copy, PrimaryCommands);
-        addButtonToCommandsIfPresent(TextControlButtons.Paste, PrimaryCommands);
-        
-        //TODO: the bool arg
-        //addRichEditButtonToCommandsIfPresent(TextControlButtons.Bold, PrimaryCommands, false);
-        //addRichEditButtonToCommandsIfPresent(TextControlButtons.Italic, PrimaryCommands, false);
-        //addRichEditButtonToCommandsIfPresent(TextControlButtons.Underline, PrimaryCommands, false);
-
-        addButtonToCommandsIfPresent(TextControlButtons.Undo, SecondaryCommands);
-        addButtonToCommandsIfPresent(TextControlButtons.Redo, SecondaryCommands);
-        addButtonToCommandsIfPresent(TextControlButtons.SelectAll, SecondaryCommands);
+        AddIfPresent(TextControlButtons.Undo, SecondaryCommands);
+        AddIfPresent(TextControlButtons.Redo, SecondaryCommands);
+        AddIfPresent(TextControlButtons.SelectAll, SecondaryCommands);
     }
 
     private TextControlButtons GetButtonsToAdd()
     {
-        TextControlButtons toAdd = TextControlButtons.None;
-        var target = Target;
-
-        // Since we don't have RichTextBox, RichTextBlock, or PasswordBox, we'll just let TextBox get all
-        // of those where appropriate. TextBlock will stay the same. Basically no Bold/Italic/Underline
-        // commands until RichTextBox is added to Avalonia
-        if (target is TextBox tbTarget)
+        return Target switch
         {
-            if (tbTarget.PasswordChar != default(char))
-            {
-                toAdd = GetPasswordBoxButtonsToAdd(tbTarget);
-            }
-            else
-            {
-                toAdd = GetTextBoxButtonsToAdd(tbTarget);
-            }
-        }
-        else if (target is TextBlock txtTarget) // This also handles SelectableTextBlock
-        {
-            toAdd = GetTextBlockButtonsToAdd(txtTarget);
-        }
-
-        return toAdd;
+            TextBox tb when tb.PasswordChar != default => GetPasswordBoxButtonsToAdd(tb),
+            TextBox tb => GetTextBoxButtonsToAdd(tb),
+            TextBlock txt => GetTextBlockButtonsToAdd(txt),
+            _ => TextControlButtons.None
+        };
     }
 
-    private TextControlButtons GetTextBoxButtonsToAdd(TextBox textBox)
+    private static TextControlButtons GetTextBoxButtonsToAdd(TextBox textBox)
     {
-        TextControlButtons toAdd = TextControlButtons.None;
-
+        var toAdd = TextControlButtons.None;
         var selLength = Math.Abs(textBox.SelectionEnd - textBox.SelectionStart);
         if (!textBox.IsReadOnly)
         {
-            if (selLength > 0)
-            {
-                toAdd |= TextControlButtons.Cut;
-            }
-
-            if (textBox.CanPaste)
-            {
-                toAdd |= TextControlButtons.Paste;
-            }
-
-            // We don't have CanUndo or CanRedo
-            // In next verion of Avalonia, we'll get TextBox.IsUndoEnabled, but it's not the same
-            // For now, we'll default to adding these, and probably just send the Undo/Redo keys
-
-            if (textBox.CanUndo)
-            {
-                toAdd |= TextControlButtons.Undo;
-            }
-
-            if (textBox.CanRedo)
-            {
-                toAdd |= TextControlButtons.Undo;
-            }
+            if (selLength > 0) toAdd |= TextControlButtons.Cut;
+            if (textBox.CanPaste) toAdd |= TextControlButtons.Paste;
+            if (textBox.CanUndo) toAdd |= TextControlButtons.Undo;
+            if (textBox.CanRedo) toAdd |= TextControlButtons.Redo;
         }
 
-        if (selLength > 0)
-        {
-            toAdd |= TextControlButtons.Copy;
-        }
-
-        if (!string.IsNullOrEmpty(textBox.Text) && textBox.Text.Length > 0)
-        {
-            toAdd |= TextControlButtons.SelectAll;
-        }
-
+        if (selLength > 0) toAdd |= TextControlButtons.Copy;
+        if (!string.IsNullOrEmpty(textBox.Text)) toAdd |= TextControlButtons.SelectAll;
         return toAdd;
     }
 
-    private TextControlButtons GetTextBlockButtonsToAdd(TextBlock tb)
+    private static TextControlButtons GetTextBlockButtonsToAdd(TextBlock tb)
     {
-        // TextBlocks aren't as robust as WinUI, but we should still be able 
-        // to make Copy work. SelectAll won't though
-
-        var buttonsToAdd = TextControlButtons.None;
-
+        var toAdd = TextControlButtons.None;
         if (tb is SelectableTextBlock stb)
         {
             var selLength = Math.Abs(stb.SelectionEnd - stb.SelectionStart);
-            if (selLength > 0)
-            {
-                buttonsToAdd |= TextControlButtons.Copy;
-            }
-            if (!string.IsNullOrEmpty(stb.Text) && stb.Text.Length > 0)
-                buttonsToAdd |= TextControlButtons.SelectAll;
+            if (selLength > 0) toAdd |= TextControlButtons.Copy;
+            if (!string.IsNullOrEmpty(stb.Text)) toAdd |= TextControlButtons.SelectAll;
         }
         else
         {
-            buttonsToAdd |= TextControlButtons.Copy;
+            toAdd |= TextControlButtons.Copy;
         }
-        
-        return buttonsToAdd;
-    }
-
-    //private TextControlButtons GetRichEditBoxButtonsToAdd() { }
-    //private TextControlButtons GetRichTextBlockButtonsToAdd() { }
-
-    private TextControlButtons GetPasswordBoxButtonsToAdd(TextBox textBox)
-    {
-        TextControlButtons toAdd = TextControlButtons.None;
-
-        if (textBox.CanPaste)
-        {
-            toAdd |= TextControlButtons.Paste;
-        }
-
-        if (!string.IsNullOrEmpty(textBox.Text) && textBox.Text.Length > 0)
-        {
-            toAdd |= TextControlButtons.SelectAll;
-        }
-
         return toAdd;
     }
 
-    private bool IsButtonInPrimaryCommands(TextControlButtons button)
+    private static TextControlButtons GetPasswordBoxButtonsToAdd(TextBox textBox)
     {
-        return PrimaryCommands.Contains(GetButton(button));
+        var toAdd = TextControlButtons.None;
+        if (textBox.CanPaste) toAdd |= TextControlButtons.Paste;
+        if (!string.IsNullOrEmpty(textBox.Text)) toAdd |= TextControlButtons.SelectAll;
+        return toAdd;
     }
+
+    private bool IsButtonInPrimaryCommands(TextControlButtons button) =>
+        PrimaryCommands.Contains(GetButton(button));
 
     private void ExecuteCutCommand()
     {
-        if (_targetLocal.TryGetTarget(out var target))
+        if (_targetLocal != null && _targetLocal.TryGetTarget(out var target) && target is TextBox tb)
         {
-            try
-            {
-                if (target is TextBox tb)
-                {
-                    tb.Cut();
-                }
-            }
-            catch
-            {
-                // TODO: probably should log the error if one is thrown, but don't fail b/c of it
-                // Clipboard errors do happen
-            }
-
-            if (IsButtonInPrimaryCommands(TextControlButtons.Cut))
-            {
-                UpdateButtons();
-            }
-        }        
+            try { tb.Cut(); } catch { /* ignore clipboard failure */ }
+            if (IsButtonInPrimaryCommands(TextControlButtons.Cut)) UpdateButtons();
+        }
         Hide();
     }
 
     private async void ExecuteCopyCommand()
     {
-        if (_targetLocal.TryGetTarget(out var target))
+        if (_targetLocal != null && _targetLocal.TryGetTarget(out var target))
         {
             try
             {
-                if (target is TextBox tb)
-                {
-                    tb.Copy();
-                }
-                else if (target is SelectableTextBlock stb)
-                {
-                    stb.Copy();
-                }
-                else if (target is TextBlock txtB)
-                {
-                    await TopLevel.GetTopLevel(Target).Clipboard.SetTextAsync(txtB.Text);
-                }
+                if (target is TextBox tb) tb.Copy();
+                else if (target is SelectableTextBlock stb) stb.Copy();
+                else if (target is TextBlock txtB && TopLevel.GetTopLevel(target)?.Clipboard is { } cb)
+                    await cb.SetTextAsync(txtB.Text);
             }
-            catch
-            {
-                // TODO: probably should log the error if one is thrown, but don't fail b/c of it
-                // Clipboard errors do happen
-            }
-
-            if (IsButtonInPrimaryCommands(TextControlButtons.Copy))
-            {
-                UpdateButtons();
-            }
-        }        
+            catch { /* ignore clipboard failure */ }
+            if (IsButtonInPrimaryCommands(TextControlButtons.Copy)) UpdateButtons();
+        }
         Hide();
     }
 
     private async void ExecutePasteCommand()
     {
-        if (_targetLocal.TryGetTarget(out var target))
+        if (_targetLocal != null && _targetLocal.TryGetTarget(out var target))
         {
             try
             {
-                if (target is TextBox tb)
+                if (target is TextBox tb) tb.Paste();
+                else if (target is TextBlock txtB && TopLevel.GetTopLevel(target)?.Clipboard is { } cb)
                 {
-                    tb.Paste();
-                }
-                else if (target is TextBlock txtB)
-                {
-                    var txt = await ClipboardExtensions.TryGetTextAsync(TopLevel.GetTopLevel(target).Clipboard);
-                    if (txt != null)
-                    {
-                        txtB.Text = txt;
-                    }
+                    var txt = await cb.TryGetTextAsync();
+                    if (txt != null) txtB.Text = txt;
                 }
             }
-            catch
-            {
-                // TODO: probably should log the error if one is thrown, but don't fail b/c of it
-                // Clipboard errors do happen
-            }
-
-            if (IsButtonInPrimaryCommands(TextControlButtons.Paste))
-            {
-                UpdateButtons();
-            }
-        }           
+            catch { /* ignore clipboard failure */ }
+            if (IsButtonInPrimaryCommands(TextControlButtons.Paste)) UpdateButtons();
+        }
         Hide();
     }
 
-    private void ExecuteBoldCommand()
-    { }
-
-    private void ExecuteItalicCommand()
-    { }
-
-    private void ExecuteUnderlineCommand()
-    { }
-
     private void ExecuteUndoCommand()
     {
-        if (_targetLocal.TryGetTarget(out var target) && target is TextBox tb)
+        if (_targetLocal != null && _targetLocal.TryGetTarget(out var target) && target is TextBox tb)
         {
             tb.Undo();
-        }
-
-        if (IsButtonInPrimaryCommands(TextControlButtons.Undo))
-        {
-            UpdateButtons();
+            if (IsButtonInPrimaryCommands(TextControlButtons.Undo)) UpdateButtons();
         }
     }
 
     private void ExecuteRedoCommand()
     {
-        if (_targetLocal.TryGetTarget(out var target) && target is TextBox tb)
+        if (_targetLocal != null && _targetLocal.TryGetTarget(out var target) && target is TextBox tb)
         {
             tb.Redo();
-        }
-
-        if (IsButtonInPrimaryCommands(TextControlButtons.Redo))
-        {
-            UpdateButtons();
+            if (IsButtonInPrimaryCommands(TextControlButtons.Redo)) UpdateButtons();
         }
     }
 
     private void ExecuteSelectAllCommand()
     {
-        if (_targetLocal.TryGetTarget(out var target) && target is TextBox tb)
+        if (_targetLocal != null && _targetLocal.TryGetTarget(out var target))
         {
-            tb.SelectAll();
-        }
-        else if (target is SelectableTextBlock stb)
-        {
-            stb.SelectAll();
-        }
-
-        if (IsButtonInPrimaryCommands(TextControlButtons.SelectAll))
-        {
-            UpdateButtons();
+            if (target is TextBox tb) tb.SelectAll();
+            else if (target is SelectableTextBlock stb) stb.SelectAll();
+            if (IsButtonInPrimaryCommands(TextControlButtons.SelectAll)) UpdateButtons();
         }
     }
 
-    private IFACommandBarElement GetButton(TextControlButtons textControlButton)
+    private ICommandBarElement GetButton(TextControlButtons type)
     {
-        if (_buttons == null)
-            _buttons = new Dictionary<TextControlButtons, IFACommandBarElement>();
-
-        if (_buttons.ContainsKey(textControlButton))
+        _buttons ??= new Dictionary<TextControlButtons, ICommandBarElement>();
+        if (_buttons.TryGetValue(type, out var existing))
         {
-            return _buttons[textControlButton];
+            return existing;
         }
-        else
+
+        CommandBarButton Make(string label, string glyph, Action action)
         {
-            switch (textControlButton)
+            var btn = new CommandBarButton
             {
-                case TextControlButtons.Cut:
-                    {
-                        var button = new FACommandBarButton();
-                        InitializeButtonWithUICommand(button, new FAStandardUICommand(FAStandardUICommandKind.Cut), ExecuteCutCommand);
-                        _buttons.Add(TextControlButtons.Cut, button);
-                        return button;
-                    }
-
-                case TextControlButtons.Copy:
-                    {
-                        var button = new FACommandBarButton();
-                        InitializeButtonWithUICommand(button, new FAStandardUICommand(FAStandardUICommandKind.Copy), ExecuteCopyCommand);
-                        _buttons.Add(TextControlButtons.Copy, button);
-                        return button;
-                    }
-
-                case TextControlButtons.Paste:
-                    {
-                        var button = new FACommandBarButton();
-                        InitializeButtonWithUICommand(button, new FAStandardUICommand(FAStandardUICommandKind.Paste), ExecutePasteCommand);
-                        _buttons.Add(TextControlButtons.Paste, button);
-                        return button;
-                    }
-
-                // Skip Bold/Italic/Underline, since we don't have those right now
-
-                case TextControlButtons.Bold:
-                case TextControlButtons.Italic:
-                case TextControlButtons.Underline:
-                    return null;
-
-                case TextControlButtons.Undo:
-                    {
-                        var button = new FACommandBarButton();
-                        InitializeButtonWithUICommand(button, new FAStandardUICommand(FAStandardUICommandKind.Undo), ExecuteUndoCommand);
-                        _buttons.Add(TextControlButtons.Undo, button);
-                        return button;
-                    }
-
-                case TextControlButtons.Redo:
-                    {
-                        var button = new FACommandBarButton();
-                        InitializeButtonWithUICommand(button, new FAStandardUICommand(FAStandardUICommandKind.Redo), ExecuteRedoCommand);
-                        _buttons.Add(TextControlButtons.Redo, button);
-                        return button;
-                    }
-
-                case TextControlButtons.SelectAll:
-                    {
-                        var button = new FACommandBarButton();
-                        InitializeButtonWithUICommand(button, new FAStandardUICommand(FAStandardUICommandKind.SelectAll), ExecuteSelectAllCommand);
-                        _buttons.Add(TextControlButtons.SelectAll, button);
-                        return button;
-                    }
-
-                default:
-                    throw new NotSupportedException("Invalid TextControlButtons");
-            }
+                Label = label,
+                Icon = new FluentIcon(glyph),
+                IsCompact = true
+            };
+            ToolTip.SetTip(btn, label);
+            btn.Click += (_, _) => action();
+            return btn;
         }
-    }
 
-    private Dictionary<TextControlButtons, IFACommandBarElement> _buttons;
-    private WeakReference<Control> _targetLocal;
+        var created = type switch
+        {
+            TextControlButtons.Cut => Make("剪切", FluentIcons.CutRegular, ExecuteCutCommand),
+            TextControlButtons.Copy => Make("复制", FluentIcons.CopyRegular, ExecuteCopyCommand),
+            TextControlButtons.Paste => Make("粘贴", FluentIcons.ClipboardPasteRegular, ExecutePasteCommand),
+            TextControlButtons.Undo => Make("撤销", FluentIcons.ArrowUndoRegular, ExecuteUndoCommand),
+            TextControlButtons.Redo => Make("重做", FluentIcons.ArrowRedoRegular, ExecuteRedoCommand),
+            TextControlButtons.SelectAll => Make("全选", FluentIcons.SelectAllOnRegular, ExecuteSelectAllCommand),
+            _ => throw new NotSupportedException()
+        };
+        _buttons[type] = created;
+        return created;
+    }
 
     protected override bool ShowAtCore(Control placementTarget, bool showAtPointer = false)
     {
@@ -462,9 +256,6 @@ public class TouchTextCommandBarFlyout : FACommandBarFlyout
         {
             Placement = PlacementMode.Custom;
             CustomPopupPlacementCallback = parameters => PlaceAroundText(parameters, textBox, anchor);
-
-            // Context flyouts normally force pointer placement for a hold gesture. Text editing
-            // commands should instead follow the selection or caret line calculated above.
             showAtPointer = false;
         }
 
@@ -474,7 +265,6 @@ public class TouchTextCommandBarFlyout : FACommandBarFlyout
     private static bool TryGetTextAnchor(TextBox textBox, out Rect anchor)
     {
         anchor = default;
-
         var presenter = textBox.GetVisualDescendants().OfType<TextPresenter>().FirstOrDefault();
         if (presenter is null)
         {
@@ -514,7 +304,6 @@ public class TouchTextCommandBarFlyout : FACommandBarFlyout
     {
         var root = TopLevel.GetTopLevel(textBox);
         var transform = root is null ? null : textBox.TransformToVisual(root);
-
         if (transform is not null)
         {
             parameters.AnchorRectangle = anchor
@@ -527,16 +316,14 @@ public class TouchTextCommandBarFlyout : FACommandBarFlyout
         parameters.ConstraintAdjustment = PopupPositionerConstraintAdjustment.FlipY |
                                           PopupPositionerConstraintAdjustment.SlideX;
     }
-    
+
+    [Flags]
     internal enum TextControlButtons
     {
         None = 0x0000,
         Cut = 0x0001,
         Copy = 0x0002,
         Paste = 0x0004,
-        Bold = 0x0008,
-        Italic = 0x0010,
-        Underline = 0x0020,
         Undo = 0x0040,
         Redo = 0x0080,
         SelectAll = 0x0100

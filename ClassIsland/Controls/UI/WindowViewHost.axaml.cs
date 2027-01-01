@@ -25,7 +25,6 @@ using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.UI;
 using ClassIsland.Platforms.Abstraction;
 using ClassIsland.Platforms.Abstraction.Enums;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Controls.UI;
 
@@ -167,15 +166,6 @@ public partial class WindowViewHost : MyWindow, IViewHost
         SetCurrentView(null);
         DrawerHost.Release();
         NavigationPage.Popped -= NavigationPage_OnPopped;
-
-        foreach (var icon in NavigationPage.GetVisualDescendants()
-                     .OfType<FASymbolIcon>()
-                     .Where(x => ReferenceEquals(x.TemplatedParent, NavigationPage)))
-        {
-            icon.ClearValue(FASymbolIcon.SymbolProperty);
-            icon.ClearValue(TextElement.FontSizeProperty);
-            icon.ClearValue(TextElement.ForegroundProperty);
-        }
 
         Styles.Clear();
     }
@@ -370,19 +360,13 @@ public partial class WindowViewHost : MyWindow, IViewHost
             return;
         }
         PseudoClasses.Set(":inlineHeader", view.UseInlineHeader);
-        TitleBar.ExtendsContentIntoTitleBar = view.UseInlineHeader;
         ShowAsDialog = view.ShowAsDialog;
         InlineHeaderHeight = view.IsSet(NavigationPage.BarHeightOverrideProperty)
             ? NavigationPage.GetBarHeightOverride(view) ?? 32.0
             : 32.0;
-        if (view.UseInlineHeader)
-        {
-            TitleBar.Height = InlineHeaderHeight;
-        }
-        else
-        {
-            TitleBar.Height = 32;
-        }
+        var extendTitleBar = view.UseInlineHeader && !IThemeService.UseNativeTitlebar;
+        ExtendClientAreaToDecorationsHint = extendTitleBar;
+        ExtendClientAreaTitleBarHeightHint = extendTitleBar ? InlineHeaderHeight : -1;
     }
 
     private void SyncHostPositionWithWindow(ViewBase view)

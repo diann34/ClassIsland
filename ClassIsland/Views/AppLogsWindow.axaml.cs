@@ -20,7 +20,6 @@ using ClassIsland.Shared;
 using ClassIsland.ViewModels;
 using DynamicData;
 using DynamicData.Binding;
-using FluentAvalonia.UI.Data;
 using Microsoft.Extensions.Logging;
 using ReactiveUI;
 using WebSocketSharp;

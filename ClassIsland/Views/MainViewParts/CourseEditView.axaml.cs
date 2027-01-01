@@ -13,7 +13,6 @@ using ClassIsland.Extensions;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Helpers;
 using ClassIsland.ViewModels.MainViewParts;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views.MainViewParts;
 
@@ -213,15 +212,15 @@ public partial class CourseEditView : ViewBase
 
     private async Task DeleteAsync()
     {
-        var result = await new FAContentDialog
+        var result = await new ContentDialog
         {
             Title = "删除课程",
             Content = "删除后，这门课程的所有重复安排都会被移除。",
             PrimaryButtonText = "删除",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto();
-        if (result != FAContentDialogResult.Primary)
+        if (result != ContentDialogResult.Primary)
         {
             return;
         }

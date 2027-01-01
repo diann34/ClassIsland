@@ -24,16 +24,25 @@ using ClassIsland.Core.Helpers;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.Theming;
 using CommunityToolkit.Mvvm.ComponentModel;
-using FluentAvalonia.UI.Windowing;
 
 namespace ClassIsland.Core.Controls;
 
 /// <summary>
 /// 通用窗口基类
 /// </summary>
-[PseudoClasses(":no-easter-eggs")]
-public partial class MyWindow : FAAppWindow
+[PseudoClasses(":no-easter-eggs", ":dialog", ":windows")]
+public partial class MyWindow : Window
 {
+    protected override Type StyleKeyOverride => typeof(Window);
+
+    public static readonly StyledProperty<bool> ShowAsDialogProperty =
+        AvaloniaProperty.Register<MyWindow, bool>(nameof(ShowAsDialog));
+
+    public bool ShowAsDialog
+    {
+        get => GetValue(ShowAsDialogProperty);
+        set => SetValue(ShowAsDialogProperty, value);
+    }
     private static readonly TimeSpan TouchToolTipAdditionalShowDelay = TimeSpan.FromMilliseconds(400);
 
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "get_PseudoClasses")]
@@ -342,9 +351,25 @@ public partial class MyWindow : FAAppWindow
         IsMicaSupported = OperatingSystem.IsWindows() 
                           && Environment.OSVersion.Version >= WindowsVersions.Win11V21H2
                           && AvaloniaUnsafeAccessorHelpers.GetActiveWin32CompositionMode() == Win32CompositionMode.WinUIComposition;
+        PseudoClasses.Set(":windows", OperatingSystem.IsWindows() && !IThemeService.UseNativeTitlebar);
         Loaded += OnLoaded;
         SetupMyWindowExt(this);
         // PointerMoved += OnPointerUpdated;
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == ShowAsDialogProperty)
+        {
+            var isDialog = change.GetNewValue<bool>();
+            PseudoClasses.Set(":dialog", isDialog);
+            if (isDialog)
+            {
+                CanMinimize = false;
+                CanMaximize = false;
+            }
+        }
     }
 
     private void OnLoaded(object? sender, RoutedEventArgs e)

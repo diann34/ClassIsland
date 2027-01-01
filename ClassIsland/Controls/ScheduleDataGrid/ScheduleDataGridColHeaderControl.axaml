@@ -103,7 +103,7 @@
                                             </ci:Field>
                                             <ci:Field Label="名称">
                                                 <TextBox Text="{Binding ClassPlanName, Mode=TwoWay}"
-                                                         Watermark="{Binding SuggestedClassPlanName, Mode=OneWay}" />
+                                                         PlaceholderText="{Binding SuggestedClassPlanName, Mode=OneWay}" />
                                             </ci:Field>
                                             <DockPanel Dock="Left">
                                                 <CheckBox Content="复制自" DockPanel.Dock="Left"

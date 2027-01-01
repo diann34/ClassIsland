@@ -131,7 +131,7 @@
             <Setter.Value>
                 <!-- 由于这里无法覆盖一部分的继承样式，所以需要手动复制继承样式 -->
                 <ControlTheme TargetType="ListBoxItem">
-                    <Setter Property="Background" Value="{DynamicResource ListViewItemBackground}" />
+                    <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
                     <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
                     <Setter Property="Padding" Value="0"/>
                     <Setter Property="MaxHeight" Value="56"/>
@@ -171,19 +171,19 @@
 
                     <Style Selector="^:pointerover">
                         <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
-                            <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundPointerOver}" />
+                            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
                         </Style>
                     </Style>
 
                     <Style Selector="^:pressed">
                         <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
-                            <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundPressed}" />
+                            <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
                         </Style>
                     </Style>
 
                     <Style Selector="^:selected">
                         <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
-                            <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelected}" />
+                            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
                         </Style>
                         
                         <Style Selector="^ /template/ Rectangle#SelectionIndicator">
@@ -191,31 +191,31 @@
                             <Setter Property="RenderTransform" Value="scaleY(1)" />
                         </Style>
                         <Style Selector="^:not(:focus) /template/ ContentPresenter#PART_ContentPresenter">
-                            <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelected}" />
+                            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
                         </Style>
                         
                         <Style Selector="^:pointerover">
                             <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
-                                <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelectedPointerOver}" />
+                                <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
                             </Style>
                             <Style Selector="^ /template/ Rectangle#SelectionIndicator">
-                                <Setter Property="Fill" Value="{DynamicResource ListViewItemSelectionIndicatorPointerOverBrush}" />
+                                <Setter Property="Fill" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
                             </Style>
                         </Style>
 
                         <Style Selector="^:pressed">
                             <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
-                                <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelectedPressed}" />
+                                <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
                             </Style>
                             <Style Selector="^ /template/ Rectangle#SelectionIndicator">
-                                <Setter Property="Fill" Value="{DynamicResource ListViewItemSelectionIndicatorPressedBrush}" />
+                                <Setter Property="Fill" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
                                 <!-- TODO: Uncomment when Avalonia fixes selection to work on pointer up -->
                                 <!--<Setter Property="RenderTransform" Value="scaleY(0.5)" />-->
                             </Style>
                         </Style>
 
                         <Style Selector="^:disabled /template/ Rectangle#SelectionIndicator">
-                            <Setter Property="Fill" Value="{DynamicResource ListViewItemSelectionIndicatorDisabledBrush}" />
+                            <Setter Property="Fill" Value="{DynamicResource AccentFillColorDisabledBrush}" />
                         </Style>
                     </Style>
                 </ControlTheme>

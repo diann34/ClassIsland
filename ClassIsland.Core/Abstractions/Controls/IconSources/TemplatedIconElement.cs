@@ -4,14 +4,13 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Markup.Xaml.Templates;
 using Avalonia.Media;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Abstractions.Controls.IconSources;
 
 /// <summary>
 /// 一个可以使用模板的图标源元素
 /// </summary>
-public abstract class TemplatedIconElement : FAIconElement
+public abstract class TemplatedIconElement : IconElement
 {
     private TemplatedControl _control;
 

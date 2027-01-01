@@ -152,7 +152,7 @@ public sealed class ResourceLookupCachingStyles : Styles, IResourceNode
         }
     }
 
-    private void Invalidate()
+    public void Invalidate()
     {
         unchecked
         {

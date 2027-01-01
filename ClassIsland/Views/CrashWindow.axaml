@@ -7,7 +7,6 @@
                    xmlns:views="clr-namespace:ClassIsland.Views"
                    xmlns:controls="clr-namespace:ClassIsland.Controls"
                    xmlns:controls1="clr-namespace:ClassIsland.Core.Controls;assembly=ClassIsland.Core"
-                   xmlns:controls2="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
                    xmlns:ci="http://classisland.tech/schemas/xaml/core"
                    d:DataContext="{d:DesignInstance views:CrashWindow}"
                    mc:Ignorable="d"
@@ -54,7 +53,7 @@
                  TextAlignment="Left" TextWrapping="Wrap"
                  d:Text="123"/>
 
-        <controls2:FAInfoBar Grid.Row="3"
+        <ci:InfoBar Grid.Row="3"
                            Grid.Column="0" Grid.ColumnSpan="2"
                            IsOpen="{Binding IsCritical}"
                            Severity="Error" IsClosable="False"

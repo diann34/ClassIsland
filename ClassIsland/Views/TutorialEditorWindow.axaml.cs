@@ -23,7 +23,6 @@ using ClassIsland.Shared;
 using ClassIsland.Shared.Helpers;
 using ClassIsland.ViewModels;
 using DynamicData;
-using FluentAvalonia.UI.Controls;
 using HotAvalonia;
 using Mono.Unix;
 
@@ -34,8 +33,8 @@ public partial class TutorialEditorWindow : ViewBase
     public static FuncValueConverter<TutorialActionKind, int> TutorialActionKindToIntConverter { get; } =
         new(x => (int)x, x => (TutorialActionKind)x);
     
-    public static FuncValueConverter<FATeachingTipPlacementMode, int> TeachingTipPlacementModeToIntConverter { get; } =
-        new(x => (int)x, x => (FATeachingTipPlacementMode)x);
+    public static FuncValueConverter<TeachingTipPlacementMode, int> TeachingTipPlacementModeToIntConverter { get; } =
+        new(x => (int)x, x => (TeachingTipPlacementMode)x);
     
     public TutorialEditorViewModel ViewModel { get; } = IAppHost.GetService<TutorialEditorViewModel>();
 
@@ -271,19 +270,19 @@ public partial class TutorialEditorWindow : ViewBase
     {
         if (string.IsNullOrWhiteSpace(ViewModel.OpenedFilePath))
         {
-            var dialog = new FATaskDialog()
+            var dialog = new TaskDialog()
             {
                 XamlRoot = this,
                 Header = "更改尚未保存",
                 Content = "更改尚未保存，您要在退出前保存更改吗？",
                 Buttons =
                 [
-                    new FATaskDialogButton("保存", 0)
+                    new TaskDialogButton("保存", 0)
                     {
                         IsDefault = true,
                     },
-                    new FATaskDialogButton("不保存", 1),
-                    new FATaskDialogButton("取消", 2)
+                    new TaskDialogButton("不保存", 1),
+                    new TaskDialogButton("取消", 2)
                 ]
             };
             var result = await dialog.ShowAsync();

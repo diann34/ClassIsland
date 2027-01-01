@@ -4,7 +4,6 @@
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
-             xmlns:fa="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              xmlns:local="clr-namespace:ClassIsland.Core.Controls.Automation"
              xmlns:automation="clr-namespace:ClassIsland.Core.Models.Automation"
              xmlns:services="clr-namespace:ClassIsland.Core.Abstractions.Services">
@@ -41,23 +40,26 @@
                             </StackPanel>
 
                             <Button.Flyout>
-                                <fa:FAMenuFlyout ItemsSource="{x:Static services:IActionService.IListActionMenuTree}" />
+                                <MenuFlyout ItemsSource="{x:Static services:IActionService.IListActionMenuTree}" />
                             </Button.Flyout>
 
                             <Button.DataTemplates>
                                 <DataTemplate DataType="{x:Type automation:ActionMenuTreeItem}">
-                                    <fa:FAMenuFlyoutItem Text="{Binding Name}"
-                                                       Command="{Binding $parent[local:ActionItemControl].ChangeActionCommand}">
-                                        <fa:FAMenuFlyoutItem.CommandParameter>
+                                    <MenuItem Header="{Binding Name}"
+                                              Command="{Binding $parent[local:ActionItemControl].ChangeActionCommand}">
+                                        <MenuItem.CommandParameter>
                                             <MultiBinding Converter="{StaticResource ValuesToValueTupleMultiConverter}">
                                                 <Binding Path="#ChangeActionButton.DataContext" />
                                                 <Binding />
                                             </MultiBinding>
-                                        </fa:FAMenuFlyoutItem.CommandParameter>
-                                        <fa:FAMenuFlyoutItem.IconSource>
-                                            <Binding Path="IconSource" />
-                                        </fa:FAMenuFlyoutItem.IconSource>
-                                    </fa:FAMenuFlyoutItem>
+                                        </MenuItem.CommandParameter>
+                                        <MenuItem.Icon>
+                                            <ci:IconSourceElement IconSource="{Binding IconSource}"
+                                                                  Width="16" Height="16"
+                                                                  Classes="repair-fontsize"
+                                                                  TextElement.FontSize="16" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
                                 </DataTemplate>
                             </Button.DataTemplates>
                         </Button>
@@ -78,12 +80,12 @@
                             </ci:AnimatedIconButton.Flyout>
                         </ci:AnimatedIconButton>
 
-                        <fa:FAProgressRing Grid.Column="4"
-                                         Height="20"
-                                         Margin="0 0 -2 0"
-                                         IsActive="{Binding $parent[local:ActionItemControl].ActionItem.IsWorking}"
-                                         IsIndeterminate="{Binding $parent[local:ActionItemControl].ActionItem.IsWorking}"
-                                         IsVisible="{Binding $parent[local:ActionItemControl].ActionItem.IsWorking}" />
+                        <ci:ExpressiveLoadingIndicator Grid.Column="4"
+                                                       Width="20"
+                                                       Height="20"
+                                                       Margin="0 0 -2 0"
+                                                       IsActive="{Binding $parent[local:ActionItemControl].ActionItem.IsWorking}"
+                                                       IsVisible="{Binding $parent[local:ActionItemControl].ActionItem.IsWorking}" />
 
                         <ci:AnimatedIconButton Grid.Column="5"
                                                Margin="2 0"

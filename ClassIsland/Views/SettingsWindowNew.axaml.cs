@@ -46,22 +46,17 @@ using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.UI;
 using ClassIsland.Platforms.Abstraction;
 using DynamicData;
-using FluentAvalonia.UI.Controls;
-using FluentAvalonia.UI.Data;
-using FluentAvalonia.UI.Windowing;
 using Markdown.Avalonia.Full;
 using ReactiveUI;
 using WindowsShortcutFactory;
 using Control = Avalonia.Controls.Control;
-using FATaskDialog = FluentAvalonia.UI.Controls.FATaskDialog;
-using FATaskDialogButton = FluentAvalonia.UI.Controls.FATaskDialogButton;
 
 namespace ClassIsland.Views;
 
 /// <summary>
 /// SettingsWindowNew.xaml 的交互逻辑
 /// </summary>
-public partial class SettingsWindowNew : ViewBase, IFANavigationPageFactory
+public partial class SettingsWindowNew : ViewBase
 {
     private const string KeepHistoryParameterName = "ci_keepHistory";
     private const string ErrorPageId = "_error";
@@ -122,9 +117,6 @@ public partial class SettingsWindowNew : ViewBase, IFANavigationPageFactory
         SettingsService.Settings.PropertyChanged += SettingsOnPropertyChanged;
         InitializeComponent();
         PageNavigationSystemBackButtonPressed += SettingsWindow_OnSystemBackRequested;
-        // SplashScreen = new EmptySplashScreen();
-        
-        // TitleBar.TitleBarHitTestType = FATitleBarHitTestType.Complex;
 
         if (ManagementService.Policy.DisableSettingsEditing)
         {
@@ -152,12 +144,12 @@ public partial class SettingsWindowNew : ViewBase, IFANavigationPageFactory
         {
             if (section.ShowSeparator)
             {
-                NavigationView.MenuItems.Add(new FANavigationViewItemSeparator());
+                NavigationView.MenuItems.Add(new NavigationViewItemSeparator());
             }
 
             foreach (var node in section.Nodes)
             {
-                var item = new FANavigationViewItem
+                var item = new NavigationViewItem
                 {
                     IconSource = node.IconSource,
                     Content = node.Name,
@@ -170,7 +162,7 @@ public partial class SettingsWindowNew : ViewBase, IFANavigationPageFactory
                 }
                 else
                 {
-                    var children = node.Children.Select(page => new FANavigationViewItem
+                    var children = node.Children.Select(page => new NavigationViewItem
                     {
                         IconSource = page.UnSelectedIconSource,
                         Content = page.Name,
@@ -668,16 +660,16 @@ public partial class SettingsWindowNew : ViewBase, IFANavigationPageFactory
         if (!IsShowingRestartDialog)
         {
             IsShowingRestartDialog = true;
-            var r = await new FAContentDialog()
+            var r = await new ContentDialog()
             {
                 Title = "需要重启",
                 Content = "部分设置需要重启以应用更改。",
                 PrimaryButtonText = "重启",
                 CloseButtonText = "取消",
-                DefaultButton = FAContentDialogButton.Primary,
+                DefaultButton = ContentDialogButton.Primary,
             }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
             IsShowingRestartDialog = false;
-            if (r != FAContentDialogResult.Primary)
+            if (r != ContentDialogResult.Primary)
                 return;
             AppBase.Current.Restart();
         }
@@ -734,15 +726,15 @@ public partial class SettingsWindowNew : ViewBase, IFANavigationPageFactory
         };
         try
         {
-            var r = await new FATaskDialog()
+            var r = await new TaskDialog()
             {
                 Header = "导出诊断信息",
                 Content = "您正在导出应用的诊断数据。导出的诊断数据将包含应用 30 天内产生的日志、系统及环境信息、应用设置、当前加载的档案、所使用的插件（如有）和集控设置（如有），可能包含敏感信息，请在导出后注意检查。",
                 XamlRoot = this,
                 Buttons =
                 {
-                    new FATaskDialogButton("取消", false),
-                    new FATaskDialogButton("继续", true)
+                    new TaskDialogButton("取消", false),
+                    new TaskDialogButton("继续", true)
                     {
                         IsDefault = true
                     }
@@ -846,15 +838,15 @@ public partial class SettingsWindowNew : ViewBase, IFANavigationPageFactory
     {
         if (!PlatformServices.DesktopService.IsUrlSchemeRegistered)
         {
-            var urlDialogResult = await new FATaskDialog()
+            var urlDialogResult = await new TaskDialog()
             {
                 Header = "创建快捷换课快捷方式",
                 Content = "快捷换课快捷方式需要启用【注册 Url 协议】选项才能工作。您要启用它吗？",
                 XamlRoot = this,
                 Buttons =
                 {
-                    new FATaskDialogButton("取消", false),
-                    new FATaskDialogButton("启用", true)
+                    new TaskDialogButton("取消", false),
+                    new TaskDialogButton("启用", true)
                     {
                         IsDefault = true
                     }
@@ -969,15 +961,15 @@ public partial class SettingsWindowNew : ViewBase, IFANavigationPageFactory
         }
     }
 
-    private async void NavigationView_OnItemInvoked(object? sender, FANavigationViewItemInvokedEventArgs e)
+    private async void NavigationView_OnItemInvoked(object? sender, NavigationViewItemInvokedEventArgs e)
     {
-        if (e.InvokedItemContainer is FANavigationViewItem navItem && navItem.Tag is SettingsPageInfo info)
+        if (e.InvokedItemContainer is NavigationViewItem navItem && navItem.Tag is SettingsPageInfo info)
         {
             await CoreNavigate(info);
         }
     }
 
-    private void NavigationView_OnBackRequested(object? sender, FANavigationViewBackRequestedEventArgs e) => TryGoBack();
+    private void NavigationView_OnBackRequested(object? sender, NavigationViewBackRequestedEventArgs e) => TryGoBack();
 
     private void TogglePaneButton_OnClick(object? sender, RoutedEventArgs e)
     {
@@ -1061,7 +1053,7 @@ public partial class SettingsWindowNew : ViewBase, IFANavigationPageFactory
         {
             NavigationView.SelectedItem = item;
         } else if (NavigationView.MenuItems
-                   .OfType<FANavigationViewItem>()
+                   .OfType<NavigationViewItem>()
                    .FirstOrDefault(x => x.MenuItems.Contains(item))
                    is {} parent)
         {

@@ -11,7 +11,7 @@
     <Grid DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=triggerSettingsControls:TrayMenuTriggerSettingsControl}}"
           ColumnDefinitions="*, Auto">
         <TextBox Grid.Column="0" Text="{Binding Settings.Header}"
-                 Watermark="（菜单显示名称）" Margin="0 0 4 0"/>
+                 PlaceholderText="（菜单显示名称）" Margin="0 0 4 0"/>
         <CheckBox Grid.Column="1" Content="恢复"
                   IsChecked="{Binding Settings.IsRevert}"/>
     </Grid>

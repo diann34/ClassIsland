@@ -100,7 +100,7 @@ public class Shimmer : TemplatedControl
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
-        if (this.GetTemplateChildren().OfType<Border>().FirstOrDefault(x => x.Name == MainBorderName) is {} border)
+        if (this.GetTemplateDescendants().OfType<Border>().FirstOrDefault(x => x.Name == MainBorderName) is {} border)
         {
             _mainBorder = border;
             _mainBorder.Loaded += MainBorderOnLoaded;

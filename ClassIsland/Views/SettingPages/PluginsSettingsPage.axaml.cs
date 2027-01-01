@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -25,7 +26,6 @@ using ClassIsland.Platforms.Abstraction;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels.SettingsPages;
 using CommunityToolkit.Mvvm.Input;
-using FluentAvalonia.UI.Controls;
 using Microsoft.Extensions.Logging;
 using ReactiveUI;
 using YamlDotNet.Serialization.NamingConventions;
@@ -326,19 +326,19 @@ public partial class PluginsSettingsPage : SettingsPageBase
             ? templateObj as IDataTemplate
             : null;
 
-        var dialog = new FAContentDialog()
+        var dialog = new ContentDialog()
         {
             Title = "确认安装?",
             Content = manifests,
             ContentTemplate = contentTemplate,
             PrimaryButtonText = "安装",
             CloseButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         };
 
         ViewModel.IsInstallingLocalPlugin = false;
         var result = await dialog.ShowAsyncAuto(topLevel);
-        if (result != FAContentDialogResult.Primary)
+        if (result != ContentDialogResult.Primary)
             return;
 
         int success = 0;
@@ -442,15 +442,15 @@ public partial class PluginsSettingsPage : SettingsPageBase
         resolvedPlugins.Add(plugin);
         if (plugin.IsNotSupportCurrentOS)
         {
-            var result = await new FAContentDialog()
+            var result = await new ContentDialog()
             {
                 Title = "操作系统不受该插件支持",
                 Content = "此插件所声明支持的操作系统并未包括当前所运行的操作系统。" + Environment.NewLine + "如果继续安装此插件，此插件将可能无法正常工作。您要继续安装此插件吗？",
                 SecondaryButtonText = "取消",
                 PrimaryButtonText = "继续",
-                DefaultButton = FAContentDialogButton.Secondary
+                DefaultButton = ContentDialogButton.Secondary
             }.ShowAsyncAuto();
-            if (result != FAContentDialogResult.Primary)
+            if (result != ContentDialogResult.Primary)
             {
                 return;
             }
@@ -458,16 +458,16 @@ public partial class PluginsSettingsPage : SettingsPageBase
         ResolveDependencies(plugin, resolvedPlugins, missingPlugins);
         if (missingPlugins.Count > 0)
         {
-            var result = await new FAContentDialog()
+            var result = await new ContentDialog()
             {
                 Title = "缺少依赖项",
                 Content = "此插件的部分必选依赖项未安装且无法从市场获取。如果继续安装此插件，此插件将可能无法工作。您要继续安装此插件吗？" + Environment.NewLine + Environment.NewLine +
                           "未找到的必选依赖项：" + Environment.NewLine + string.Join(Environment.NewLine, missingPlugins),
                 SecondaryButtonText = "取消",
                 PrimaryButtonText = "继续",
-                DefaultButton = FAContentDialogButton.Secondary
+                DefaultButton = ContentDialogButton.Secondary
             }.ShowAsyncAuto();
-            if (result != FAContentDialogResult.Primary)
+            if (result != ContentDialogResult.Primary)
             {
                 return;
             }

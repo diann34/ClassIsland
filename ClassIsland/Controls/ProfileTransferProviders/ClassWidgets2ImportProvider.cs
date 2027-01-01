@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -15,7 +16,6 @@ using ClassIsland.Platforms.Abstraction;
 using ClassIsland.Services;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Helpers;
-using FluentAvalonia.UI.Controls;
 using Microsoft.Extensions.Logging;
 
 namespace ClassIsland.Controls.ProfileTransferProviders;
@@ -122,15 +122,15 @@ public class ClassWidgets2ImportProvider : GenericImportProviderBase
                 }
             }
         };
-        var result = await new FAContentDialog
+        var result = await new ContentDialog
         {
             Title = "发现可能无法兼容的课表内容",
             Content = content,
             PrimaryButtonText = "继续导入",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto(topLevel);
-        return result == FAContentDialogResult.Primary;
+        return result == ContentDialogResult.Primary;
     }
 
     private void SynchronizeWeekSettings(Cw2ImportAnalysis analysis)

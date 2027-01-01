@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using ClassIsland.Core.Attributes;
+using ClassIsland.Core.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.ViewModels;
 
@@ -24,7 +24,7 @@ public class SettingsNewViewModel : ObservableRecipient
     private List<string> _echoCaveTexts = [];
     private List<string> _echoCaveTextsAll = [];
     private bool _isCoverVisible = true;
-    private ObservableCollection<FANavigationViewItemBase> _flattenNavigationItemsCache = [];
+    private ObservableCollection<NavigationViewItemBase> _flattenNavigationItemsCache = [];
 
     public object? FrameContent
     {
@@ -201,7 +201,7 @@ public class SettingsNewViewModel : ObservableRecipient
         }
     }
 
-    public ObservableCollection<FANavigationViewItemBase> FlattenNavigationItemsCache
+    public ObservableCollection<NavigationViewItemBase> FlattenNavigationItemsCache
     {
         get => _flattenNavigationItemsCache;
         set

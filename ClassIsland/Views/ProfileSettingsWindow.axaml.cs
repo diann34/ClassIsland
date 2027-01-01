@@ -43,7 +43,6 @@ using ClassIsland.Shared.Models.Profile;
 using ClassIsland.ViewModels;
 using CommunityToolkit.Mvvm.Input;
 using DynamicData;
-using FluentAvalonia.UI.Controls;
 using HotAvalonia;
 using Microsoft.Extensions.Logging;
 using ReactiveUI;
@@ -486,16 +485,16 @@ public partial class ProfileSettingsWindow : ViewBase
 
     private async void ButtonTrustProfile_OnClick(object? sender, RoutedEventArgs e)
     {
-        var result = await new FAContentDialog()
+        var result = await new ContentDialog()
         {
             Title = "不信任的档案",
             Content = "当前档案不受信任，部分功能（如行动时间点等）将禁用。如果您信任此档案并希望启用这些受限的功能，请将此档案设置为信任。",
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             PrimaryButtonText = "信任此档案",
             SecondaryButtonText = "取消"
         }.ShowAsyncAuto();
 
-        if (result == FAContentDialogResult.Primary)
+        if (result == ContentDialogResult.Primary)
         {
             ViewModel.ProfileService.TrustCurrentProfile();
         }
@@ -508,7 +507,7 @@ public partial class ProfileSettingsWindow : ViewBase
             ViewModel.ProfileService.SaveProfile();
             this.ShowToast(new ToastMessage($"已保存到 {ViewModel.ProfileService.CurrentProfilePath}。")
             {
-                Severity = FAInfoBarSeverity.Success
+                Severity = InfoBarSeverity.Success
             });
         }
         catch (Exception exception)
@@ -523,7 +522,7 @@ public partial class ProfileSettingsWindow : ViewBase
         SentrySdk.Metrics.EmitCounter("views.ProfileSettingsWindow.profile.create", 1);
         ViewModel.CreateProfileName = "";
         var textBox = new TextBox();
-        var r = await new FAContentDialog()
+        var r = await new ContentDialog()
         {
             Title = "新建档案",
             Content = new Field()
@@ -532,13 +531,13 @@ public partial class ProfileSettingsWindow : ViewBase
                 Label = "档案名称",
                 Suffix = ".json"
             },
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             PrimaryButtonText = "新建",
             SecondaryButtonText = "取消"
         }.ShowAsyncAuto();
 
         var path = Path.Combine(Services.ProfileService.ProfilePath, $"{textBox.Text}.json");
-        if (r != FAContentDialogResult.Primary || File.Exists(path))
+        if (r != ContentDialogResult.Primary || File.Exists(path))
         {
             return;
         }
@@ -569,7 +568,7 @@ public partial class ProfileSettingsWindow : ViewBase
         {
             Text = ViewModel.RenameProfileName
         };
-        var r = await new FAContentDialog()
+        var r = await new ContentDialog()
         {
             Title = "重命名档案",
             Content = new Field()
@@ -578,14 +577,14 @@ public partial class ProfileSettingsWindow : ViewBase
                 Label = "档案名称",
                 Suffix = ".json"
             },
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             PrimaryButtonText = "重命名",
             SecondaryButtonText = "取消"
         }.ShowAsyncAuto();
 
         var raw = Path.Combine(Services.ProfileService.ProfilePath, $"{ViewModel.SelectedProfile}");
         var path = Path.Combine(Services.ProfileService.ProfilePath, $"{textBox.Text}.json");
-        if (r != FAContentDialogResult.Primary || !File.Exists(raw))
+        if (r != ContentDialogResult.Primary || !File.Exists(raw))
         {
             return;
         }
@@ -595,7 +594,7 @@ public partial class ProfileSettingsWindow : ViewBase
             this.ShowToast(new ToastMessage()
             {
                 Message = "无法重命名档案，因为已存在一个相同名称的档案。",
-                Severity = FAInfoBarSeverity.Warning
+                Severity = InfoBarSeverity.Warning
             });
             return;
         }
@@ -625,22 +624,22 @@ public partial class ProfileSettingsWindow : ViewBase
                 );
             this.ShowToast(new ToastMessage("无法删除已加载或将要加载的档案。")
             {
-                Severity = FAInfoBarSeverity.Warning
+                Severity = InfoBarSeverity.Warning
             });
             return;
         }
 
         var textBox = new TextBox();
-        var r = await new FAContentDialog()
+        var r = await new ContentDialog()
         {
             Title = "删除档案",
             Content = $"您确定要删除档案 {ViewModel.ProfileService.CurrentProfilePath} 吗？此操作无法撤销，档案内的课表、时间表、科目等信息都将被删除！",
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             PrimaryButtonText = "删除",
             SecondaryButtonText = "取消"
         }.ShowAsyncAuto();
 
-        if (r == FAContentDialogResult.Primary)
+        if (r == ContentDialogResult.Primary)
         {
             SentrySdk.Metrics.EmitCounter("views.ProfileSettingsWindow.profile.remove", 1,
                 [
@@ -796,7 +795,7 @@ public partial class ProfileSettingsWindow : ViewBase
         {
             this.ShowToast(new ToastMessage("在这一天已存在一个临时层课表，无法创建新的临时层课表。")
             {
-                Severity = FAInfoBarSeverity.Warning,
+                Severity = InfoBarSeverity.Warning,
                 Duration = TimeSpan.FromSeconds(5)
             });
         }
@@ -926,7 +925,7 @@ public partial class ProfileSettingsWindow : ViewBase
             };
             ViewModel.CurrentClassPlanEditDoneToast = new ToastMessage()
             {
-                Severity = FAInfoBarSeverity.Success,
+                Severity = InfoBarSeverity.Success,
                 Message = "已完成此课表的课程录入。",
                 ActionContent = actionButton,
                 AutoClose = false
@@ -1405,7 +1404,7 @@ public partial class ProfileSettingsWindow : ViewBase
         
         this.ShowToast(new ToastMessage("已创建时间点副本。")
         {
-            Severity = FAInfoBarSeverity.Success
+            Severity = InfoBarSeverity.Success
         });
         
         SentrySdk.Metrics.EmitCounter("views.ProfileSettingsWindow.timePoint.duplicate", 1);
@@ -2007,7 +2006,7 @@ public partial class ProfileSettingsWindow : ViewBase
             this.ShowWarningToast("选择课程区域无效。");
             return;
         }
-        if (sender is FACommandBarButton button1 && this.FindResource("ChangeClassFlyout") is Flyout flyout)
+        if (sender is CommandBarButton button1 && this.FindResource("ChangeClassFlyout") is Flyout flyout)
         {
             flyout.ShowAt(button1);
         }
@@ -2073,7 +2072,7 @@ public partial class ProfileSettingsWindow : ViewBase
                 };
                 if (info.Icon != null)
                 {
-                    item.Icon = new FAIconSourceElement
+                    item.Icon = new IconSourceElement
                     {
                         IconSource = info.Icon,
                         Classes = { "repair-fontsize" }

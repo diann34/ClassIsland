@@ -3,7 +3,6 @@
 <Styles
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:ui="using:FluentAvalonia.UI.Controls"
     xmlns:ci="http://classisland.tech/schemas/xaml/core"
     x:CompileBindings="True">
     <Design.PreviewWith>

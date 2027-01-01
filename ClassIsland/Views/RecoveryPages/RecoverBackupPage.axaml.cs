@@ -5,7 +5,6 @@ using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Services;
 using ClassIsland.ViewModels.RecoveryPages;
-using FluentAvalonia.UI.Controls;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -23,7 +22,7 @@ namespace ClassIsland.Views.RecoveryPages;
 /// </summary>
 public partial class RecoverBackupPage : UserControl
 {
-    public FAFrame? MainFrame { get; init; }
+    public TransitioningContentControl? MainFrame { get; init; }
 
     public UserControl? LastPage { get; init; }
 

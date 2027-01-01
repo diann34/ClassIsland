@@ -23,27 +23,23 @@
                     <Binding Path="$parent[Calendar].DataContext.Dates" />
                 </MultiBinding>
             </Setter>
-            <!-- Mirror FluentAvalonia's :selected states while Calendar only handles navigation. -->
+            <!-- Mirror :selected states while Calendar only handles navigation. -->
             <Style Selector="^.date-selected /template/ Border#Border">
-                <Setter Property="BorderBrush" Value="{DynamicResource CalendarViewSelectedBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
                 <Setter Property="IsVisible" Value="True" />
             </Style>
             <Style Selector="^.date-selected:pointerover /template/ Border#Border">
-                <Setter Property="BorderBrush" Value="{DynamicResource CalendarViewSelectedHoverBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
             </Style>
             <Style Selector="^.date-selected:pressed /template/ Border#Border">
-                <Setter Property="BorderBrush" Value="{DynamicResource CalendarViewSelectedPressedBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
             </Style>
             <Style Selector="^.date-selected:disabled /template/ Border#Border">
-                <Setter Property="BorderBrush" Value="{DynamicResource CalendarViewSelectedDisabledBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDisabledBrush}" />
             </Style>
             <Style Selector="^:today.date-selected /template/ Border#Border">
-                <Setter Property="IsVisible" Value="False" />
-                <Setter Property="BorderBrush" Value="{DynamicResource CalendarViewTodaySelectedInnerBorderBrush}" />
-            </Style>
-            <Style Selector="^:today.date-selected /template/ Border#InnerBorder">
-                <Setter Property="IsVisible" Value="True" />
-                <Setter Property="BorderBrush" Value="{DynamicResource CalendarViewTodaySelectedInnerBorderBrush}" />
+                <Setter Property="Margin" Value="2" />
+                <Setter Property="BorderBrush" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
             </Style>
         </ControlTheme>
     </UserControl.Resources>

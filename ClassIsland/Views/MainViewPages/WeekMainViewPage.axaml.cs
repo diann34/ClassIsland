@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
@@ -10,7 +11,6 @@ using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Icons;
 using ClassIsland.Shared.Helpers;
 using ClassIsland.ViewModels;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views.MainViewPages;
 
@@ -97,15 +97,15 @@ public partial class WeekMainViewPage : MainViewPageBase
         {
             return;
         }
-        var result = await new FAContentDialog
+        var result = await new ContentDialog
         {
             Title = "删除课程",
             Content = "删除后，这门课程的所有重复安排都会被移除。",
             PrimaryButtonText = "删除",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto();
-        if (result != FAContentDialogResult.Primary)
+        if (result != ContentDialogResult.Primary)
         {
             return;
         }

@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls;
 
@@ -26,10 +25,10 @@ public class StickerControl : TemplatedControl
         set => SetValue(StickerToolTipProperty, value);
     }
 
-    public static readonly StyledProperty<FAIconSource?> FallbackIconProperty = AvaloniaProperty.Register<StickerControl, FAIconSource?>(
+    public static readonly StyledProperty<IconSource?> FallbackIconProperty = AvaloniaProperty.Register<StickerControl, IconSource?>(
         nameof(FallbackIcon));
 
-    public FAIconSource? FallbackIcon
+    public IconSource? FallbackIcon
     {
         get => GetValue(FallbackIconProperty);
         set => SetValue(FallbackIconProperty, value);

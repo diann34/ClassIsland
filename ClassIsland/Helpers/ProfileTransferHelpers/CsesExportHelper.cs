@@ -13,7 +13,6 @@ using ClassIsland.Shared.Extensions;
 using ClassIsland.Shared.Models.Profile;
 using ClassIsland.Views;
 using CsesSharp;
-using FluentAvalonia.UI.Controls;
 using Microsoft.Extensions.Logging;
 
 namespace ClassIsland.Helpers.ProfileTransferHelpers;

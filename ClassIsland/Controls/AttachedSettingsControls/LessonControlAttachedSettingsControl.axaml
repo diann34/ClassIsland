@@ -10,7 +10,6 @@
                                 xmlns:controls1="clr-namespace:ClassIsland.Core.Controls;assembly=ClassIsland.Core"
                                 xmlns:ci="http://classisland.tech/schemas/xaml/core"
                                 xmlns:attachedSettings="clr-namespace:ClassIsland.Core.Models.AttachedSettings;assembly=ClassIsland.Core"
-                                xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
                                 mc:Ignorable="d" 
                                 d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
@@ -50,9 +49,8 @@
         <!-- 显示精确倒计时时长 -->
         <controls1:Field Label="显示精确倒计时时长"
                          Prefix="剩余" Suffix="秒时">
-            <controls:FANumberBox 
+            <NumericUpDown
                 MinWidth="100" Minimum="0"
-                SpinButtonPlacementMode="Compact"
                 Value="{Binding Settings.ExtraInfo4ShowSecondsSeconds, Mode=TwoWay, Converter={x:Static ci:NotNaNConverter.Instance}}" />
         </controls1:Field>
         
@@ -65,10 +63,9 @@
             <controls1:Field Label="显示精确倒计时时长"
                              Suffix="秒"
                              IsVisible="{Binding Settings.IsCountdownEnabled}">
-                <controls:FANumberBox 
+                <NumericUpDown
                     Maximum="36000" Minimum="0"
                     MinWidth="100"
-                    SpinButtonPlacementMode="Compact"
                     Value="{Binding Settings.CountdownSeconds, Mode=TwoWay, Converter={x:Static ci:NotNaNConverter.Instance}}" />
             </controls1:Field>
         </WrapPanel>

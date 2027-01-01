@@ -1,5 +1,5 @@
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Models.Ruleset;
 
@@ -19,7 +19,7 @@ public class RuleRegistryInfo(string id, string name = "", string iconExpression
     /// <summary>
     /// 规则显示图标。
     /// </summary>
-    public FAIconSource? IconSource { get; internal set; } =
+    public IconSource? IconSource { get; internal set; } =
         IconExpressionHelper.TryParseOrNull(iconExpression);
 
 

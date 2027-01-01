@@ -55,7 +55,7 @@
                           Label="正文内容">
                     <TextBox Text="{Binding Settings.Content}"
                              TextWrapping="Wrap"
-                             Watermark="选填" />
+                             PlaceholderText="选填" />
                 </ci:Field>
                 <ci:Field Margin="0 0 0 20"
                           Label="正文持续时间"
@@ -109,7 +109,7 @@
                               Label="自定义提醒音效">
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBox Text="{Binding Settings.CustomSoundEffectPath}"
-                                     Watermark="（默认音效）" />
+                                     PlaceholderText="（默认音效）" />
                             <controls:FileBrowserButton Grid.Column="1"
                                                         VerticalAlignment="Stretch"
                                                         Content="{ci:FluentIcon &#xE88D;}"

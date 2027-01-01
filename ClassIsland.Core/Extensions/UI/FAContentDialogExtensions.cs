@@ -1,24 +1,23 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Controls.Primitives;
 using ClassIsland.Core.Abstractions.Services.UI;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Enums.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Extensions.UI;
 
 /// <summary>
-/// <see cref="FAContentDialog"/> 的扩展方法
+/// <see cref="ContentDialog"/> 的扩展方法
 /// </summary>
-public static class FAContentDialogExtensions
+public static class ContentDialogExtensions
 {
     /// <summary>
     /// 使用适合的 TopLevel 显示对话框。
     /// </summary>
     /// <param name="dialog">要显示的对话框</param>
     /// <param name="tl">指定的 TopLevel</param>
-    public static async Task<FAContentDialogResult> ShowAsyncAuto(this FAContentDialog dialog, TopLevel? tl = null)
+    public static async Task<ContentDialogResult> ShowAsyncAuto(this ContentDialog dialog, TopLevel? tl = null)
     {
         if (tl == null)
         {
@@ -39,7 +38,6 @@ public static class FAContentDialogExtensions
                 case IActivityApplicationLifetime:
                 {
                     var viewHost = IViewHostProvider.Instance.GetViewHost(ViewActivationPreference.Default);
-                    Console.WriteLine($"[ELYSIADBG] VH={viewHost}");
                     if (viewHost is Visual v)
                     {
                         tl = TopLevel.GetTopLevel(v);
@@ -55,8 +53,7 @@ public static class FAContentDialogExtensions
                                                         "Please either supply a valid ApplicationLifetime or TopLevel to ShowAsync()");
             }
         }
-        
-        Console.WriteLine($"[ELYSIADBG] TopLevel={tl}");
+
         return await dialog.ShowAsync(tl);
     }
 }

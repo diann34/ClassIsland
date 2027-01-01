@@ -1,7 +1,7 @@
 using System.Collections.ObjectModel;
 using AvaloniaEdit.Utils;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 namespace ClassIsland.Core.Models.Automation;
 
 /// <summary>
@@ -19,7 +19,7 @@ public abstract class ActionMenuTreeNode(string name, string? iconExpression)
     /// <summary>
     /// 菜单节点图标。支持留空。
     /// </summary>
-    public FAIconSource? IconSource { get; set; } = string.IsNullOrEmpty(iconExpression)
+    public IconSource? IconSource { get; set; } = string.IsNullOrEmpty(iconExpression)
         ? null
         : IconExpressionHelper.TryParseOrNull(iconExpression);
 }

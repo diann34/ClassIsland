@@ -1,8 +1,8 @@
 using Avalonia;
 using Avalonia.Media;
+using Avalonia.Platform;
 using CompositionMaterial.Avalonia;
 using CompositionMaterial.Avalonia.Materials;
-using FluentAvalonia.Styling;
 
 namespace ClassIsland.Core.Controls;
 
@@ -47,8 +47,8 @@ public class PopupAcrylicMaterialControl : CompositionMaterialControl
             _acrylicMaterial.TintColor = solidColorBrush.Color;
         }
 
-        Material = ActualThemeVariant == FluentAvaloniaTheme.HighContrastTheme
-            ? null
-            : _acrylicMaterial;
+        var isHighContrast = AppBase.Current?.PlatformSettings?.GetColorValues().ContrastPreference ==
+                             ColorContrastPreference.High;
+        Material = isHighContrast ? null : _acrylicMaterial;
     }
 }

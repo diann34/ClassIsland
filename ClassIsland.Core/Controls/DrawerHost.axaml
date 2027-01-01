@@ -1,7 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controls="using:ClassIsland.Core.Controls"
-        xmlns:fa="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia">
+        xmlns:controls="using:ClassIsland.Core.Controls">
     <Design.PreviewWith>
         <controls:DrawerHost />
     </Design.PreviewWith>
@@ -45,11 +44,10 @@
                                       IsHitTestVisible="False"
                                       IsVisible="False"
                                       Opacity="0">
-                                    <fa:FAProgressRing x:Name="PART_DrawerLoadingIndicator"
+                                    <controls:ExpressiveLoadingIndicator x:Name="PART_DrawerLoadingIndicator"
                                                        Width="48"
                                                        Height="48"
-                                                       IsActive="True"
-                                                       IsIndeterminate="True"/>
+                                                       IsActive="True"/>
                                 </Grid>
                             </Grid>
                         </Border>    

@@ -8,7 +8,6 @@
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:componentSettings="clr-namespace:ClassIsland.Models.ComponentSettings"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <ci:ComponentBase.Resources>
@@ -19,35 +18,35 @@
             Classes="component-settings-container animated-intro"
             DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:SlideComponentSettingsControl}}">
             <!-- 轮换间隔 -->
-            <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xf361;}"
+            <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xf361;}"
                                        Header="轮换间隔"
                                        Description="组件自动轮换的间隔时间">
-                <controls:FASettingsExpander.Footer>
+                <ci:SettingsExpander.Footer>
                     <ci:Field Suffix="秒">
-                        <controls:FANumberBox Width="150" SpinButtonPlacementMode="Inline"
+                        <NumericUpDown Width="150"
                                             Minimum="0.1"
                                             Value="{Binding Settings.SlideSeconds, Converter={x:Static ci:NotNaNConverter.Instance}}"/>
                     </ci:Field>
-                </controls:FASettingsExpander.Footer>
-            </controls:FASettingsExpander>
+                </ci:SettingsExpander.Footer>
+            </ci:SettingsExpander>
             <!-- 轮换模式 -->
-            <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xefcd;}"
+            <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xefcd;}"
                                        Header="轮换模式"
                                        Description="设定轮换组件的行为">
-                <controls:FASettingsExpander.Footer>
+                <ci:SettingsExpander.Footer>
                     <ComboBox SelectedIndex="{Binding Settings.SlideMode}"
                               Width="100">
                         <ComboBoxItem>循环</ComboBoxItem>
                         <ComboBoxItem>随机</ComboBoxItem>
                         <ComboBoxItem>往复</ComboBoxItem>
                     </ComboBox>
-                </controls:FASettingsExpander.Footer>
-            </controls:FASettingsExpander>
+                </ci:SettingsExpander.Footer>
+            </ci:SettingsExpander>
             <!-- 满足规则时暂停 -->
-            <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xec93;}"
+            <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xec93;}"
                                        Header="满足规则时暂停"
                                        Description="在指定规则满足时暂停轮播。">
-                <controls:FASettingsExpander.Footer>
+                <ci:SettingsExpander.Footer>
                     <StackPanel Orientation="Horizontal">
                         <Button HorizontalAlignment="Left"
                                 Theme="{StaticResource TransparentButton}"
@@ -58,13 +57,13 @@
                         <ToggleSwitch VerticalAlignment="Center"
                                       IsChecked="{Binding Settings.IsPauseOnRuleEnabled}" />
                     </StackPanel>
-                </controls:FASettingsExpander.Footer>
-            </controls:FASettingsExpander>
+                </ci:SettingsExpander.Footer>
+            </ci:SettingsExpander>
             <!-- 满足规则时停止 -->
-            <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xee67;}"
+            <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xee67;}"
                                        Header="满足规则时停止"
                                        Description="在指定规则满足时停止轮播。停止时会停止轮播，并回到第一个组件。如果此处的规则和暂停规则同时满足，会停止轮播而不是暂停。">
-                <controls:FASettingsExpander.Footer>
+                <ci:SettingsExpander.Footer>
                     <StackPanel Orientation="Horizontal">
                         <Button HorizontalAlignment="Left"
                                 Theme="{StaticResource TransparentButton}"
@@ -75,17 +74,17 @@
                         <ToggleSwitch VerticalAlignment="Center"
                                       IsChecked="{Binding Settings.IsStopOnRuleEnabled}" />
                     </StackPanel>
-                </controls:FASettingsExpander.Footer>
-            </controls:FASettingsExpander>
+                </ci:SettingsExpander.Footer>
+            </ci:SettingsExpander>
             <!-- 启用动画 -->
-            <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xedc1;}"
+            <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xedc1;}"
                                        Header="启用动画"
                                        Description="启用后，将在切换组件时播放过渡动画。">
-                <controls:FASettingsExpander.Footer>
+                <ci:SettingsExpander.Footer>
                     <ToggleSwitch VerticalAlignment="Center"
                                   IsChecked="{Binding Settings.IsAnimationEnabled, Mode=TwoWay}" />
-                </controls:FASettingsExpander.Footer>
-            </controls:FASettingsExpander>
+                </ci:SettingsExpander.Footer>
+            </ci:SettingsExpander>
         </StackPanel>
     </ScrollViewer>
 </ci:ComponentBase>

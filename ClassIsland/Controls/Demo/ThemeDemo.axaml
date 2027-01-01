@@ -27,7 +27,7 @@
                     <Rectangle Width="12" />
                     <Rectangle Width="4" />
                     <Rectangle Width="4" />
-                    <Rectangle Width="12" Fill="{DynamicResource PrimaryHueMidBrush}" />
+                    <Rectangle Width="12" Fill="{DynamicResource AccentFillColorDefaultBrush}" />
                     <Rectangle Width="4" />
                     <Rectangle Width="4" />
                     <Rectangle Width="4" />
@@ -45,7 +45,7 @@
                         <Rectangle Width="4" Opacity="0.5" />
                         <Rectangle Width="4" Opacity="0.5" />
                     </StackPanel>
-                    <Border Background="{DynamicResource PrimaryHueMidBrush}"
+                    <Border Background="{DynamicResource AccentFillColorDefaultBrush}"
                             Height="12" />
                     <Rectangle Width="55" Opacity="0.75" HorizontalAlignment="Left"
                                Margin="4 4 0 0" />

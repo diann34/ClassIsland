@@ -1,7 +1,7 @@
 using Avalonia.Controls;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Enums.Profile;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Models.Profile;
 
@@ -30,7 +30,7 @@ public class ProfileTransferProviderInfo
     /// <summary>
     /// 提供方图标
     /// </summary>
-    public FAIconSource? Icon { get; init; } = IconExpressionHelper.Parse("\ue68f");
+    public IconSource? Icon { get; init; } = IconExpressionHelper.Parse("\ue68f");
 
     /// <summary>
     /// 提供方处理器

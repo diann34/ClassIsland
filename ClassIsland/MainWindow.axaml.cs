@@ -49,7 +49,6 @@ using ClassIsland.Shared.Interfaces.Controls;
 using ClassIsland.ViewModels;
 using ClassIsland.Views;
 using CommunityToolkit.Mvvm.Input;
-using FluentAvalonia.UI.Controls;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
@@ -1220,7 +1219,7 @@ public partial class MainWindow : Window, ITopmostEffectPlayer
     private async void NativeMenuItemDebugEnableTempClassPlan_OnClick(object? sender, EventArgs e)
     {
         var input = new TextBox();
-        var dialog = new FATaskDialog()
+        var dialog = new TaskDialog()
         {
             Header = "启用临时课表",
             Content = new StackPanel()
@@ -1238,7 +1237,7 @@ public partial class MainWindow : Window, ITopmostEffectPlayer
             XamlRoot = this,
             Buttons =
             {
-                FATaskDialogButton.OKButton
+                TaskDialogButton.OKButton
             }
         };
         await dialog.ShowAsync();
@@ -1668,7 +1667,7 @@ public partial class MainWindow : Window, ITopmostEffectPlayer
         ViewModel.EditModeTutorialPhase = 0;
     }
     
-    private void TeachingTipEditModeP4_OnCloseButtonClick(FATeachingTip sender, EventArgs args)
+    private void TeachingTipEditModeP4_OnCloseButtonClick(TeachingTip sender, EventArgs args)
     {
         ViewModel.Settings.HasEditModeTutorialShown = true;
     }

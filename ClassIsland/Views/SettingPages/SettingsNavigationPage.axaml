@@ -3,7 +3,6 @@
                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                      xmlns:ci="http://classisland.tech/schemas/xaml/core"
                      xmlns:local="using:ClassIsland.Views.SettingPages"
-                     xmlns:fa="using:FluentAvalonia.UI.Controls"
                      xmlns:icons="using:ClassIsland.Core.Icons"
                      x:CompileBindings="True">
     <ScrollViewer>
@@ -21,7 +20,7 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="local:SettingsNavigationNode">
-                                        <fa:FASettingsExpander Header="{Binding Name}"
+                                        <ci:SettingsExpander Header="{Binding Name}"
                                                                IconSource="{Binding IconSource}"
                                                                ActionIconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.ChevronRightRegular}}"
                                                                IsClickEnabled="True" Click="Node_OnClick"/>

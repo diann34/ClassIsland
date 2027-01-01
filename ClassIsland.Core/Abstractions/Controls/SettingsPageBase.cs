@@ -1,7 +1,6 @@
 using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Labs.Input;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Abstractions.Controls;
 

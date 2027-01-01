@@ -1,6 +1,5 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
         xmlns:ci="http://classisland.tech/schemas/xaml/core">
     <Design.PreviewWith>
         <Border Padding="20">
@@ -62,11 +61,11 @@
                     </Style>
                     <Style
                       Selector="Button#PART_OverflowButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-                      <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListLowBrush}" />
+                      <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
                     </Style>
                     <Style
                       Selector="Button#PART_OverflowButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
-                      <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListMediumBrush}" />
+                      <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
                     </Style>
                   </Grid.Styles>
 

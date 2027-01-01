@@ -21,13 +21,12 @@ using ClassIsland.Shared;
 using ClassIsland.ViewModels;
 using ClassIsland.Views.WelcomePages;
 using DynamicData;
-using FluentAvalonia.UI.Controls;
 using Microsoft.Extensions.Logging;
 using WindowsShortcutFactory;
 
 namespace ClassIsland.Views;
 
-public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
+public partial class WelcomeWindow : ViewBase
 {
    
     public static readonly ICommand WelcomeNavigateBackCommand = new RoutedCommand(nameof(WelcomeNavigateBackCommand));
@@ -50,7 +49,6 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
     public WelcomeWindow()
     {
         InitializeComponent();
-        FaFrameLifetimeHelper.Attach(MainFrame);
         DataContext = this;
         SetWelcomeExperience(false, true, false);
     }
@@ -116,7 +114,7 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
             ViewModel.CreateStartupShortcut = false;
         }
         
-        MainFrame.Navigate(Pages[0]);
+        MainFrame.Content = GetPage(Pages[0]);
     }
 
     private void CommandBindingNavigateForward_OnExecuted(object? sender, ExecutedRoutedEventArgs e)
@@ -125,7 +123,7 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
         var index = Math.Min(Pages.IndexOf(current) + 1, Pages.Count - 1);
         var type = Pages[index];
         ViewModel.CurrentPage = type;
-        MainFrame.Navigate(type);
+        MainFrame.Content = GetPage(type);
     }
 
     private void CommandBindingNavigateBack_OnExecuted(object? sender, ExecutedRoutedEventArgs e)
@@ -134,7 +132,7 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
         var index = Math.Max(Pages.IndexOf(current) - 1, 0);
         var type = Pages[index];
         ViewModel.CurrentPage = type;
-        MainFrame.Navigate(type);
+        MainFrame.Content = GetPage(type);
     }
 
     [SupportedOSPlatform("windows")]
@@ -221,15 +219,15 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
         }
 
         e.Cancel = true;
-        var r = await new FAContentDialog()
+        var r = await new ContentDialog()
         {
             Title = "退出 ClassIsland",
             Content = "您需要完成设置才能开始使用本应用。关闭此窗口将直接退出应用。",
             PrimaryButtonText = "退出",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
-        if (r != FAContentDialogResult.Primary)
+        if (r != ContentDialogResult.Primary)
         {
             return;
         }

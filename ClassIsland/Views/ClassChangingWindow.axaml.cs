@@ -21,7 +21,6 @@ using ClassIsland.Shared;
 using ClassIsland.Shared.Protobuf.AuditEvent;
 using ClassIsland.Shared.Protobuf.Enum;
 using ClassIsland.ViewModels;
-using FluentAvalonia.UI.Controls;
 using ClassIsland.Models;
 
 namespace ClassIsland.Views;
@@ -100,15 +99,15 @@ public partial class ClassChangingWindow : ViewBase
         var key = l[0].Key;
         if (!ViewModel.WriteToSourceClassPlan && !ClassPlan.IsOverlay && ViewModel.ProfileService.Profile.OverlayClassPlanId != null)
         {
-            var r = await new FAContentDialog()
+            var r = await new ContentDialog()
             {
                 Title = "覆盖当前的临时层",
                 Content = "当前已经存在一个临时层课表，如果继续换课，那么该临时层将被覆盖。是否继续？",
                 PrimaryButtonText = "继续",
                 SecondaryButtonText = "取消",
-                DefaultButton = FAContentDialogButton.Primary
+                DefaultButton = ContentDialogButton.Primary
             }.ShowAsyncAuto();
-            if (r != FAContentDialogResult.Primary)
+            if (r != ContentDialogResult.Primary)
             {
                 return;
             }

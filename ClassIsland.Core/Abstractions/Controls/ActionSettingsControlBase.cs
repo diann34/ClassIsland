@@ -5,11 +5,11 @@ using Avalonia.Markup.Xaml.Templates;
 using Avalonia.VisualTree;
 using ClassIsland.Core.Abstractions.Automation;
 using ClassIsland.Core.Abstractions.Services;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Extensions.UI;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Models.Automation;
-using FluentAvalonia.UI.Controls;
 using Microsoft.Extensions.DependencyInjection;
 namespace ClassIsland.Core.Abstractions.Controls;
 
@@ -111,17 +111,17 @@ public abstract class ActionSettingsControlBase : UserControl
             control.Classes.Remove("in-drawer");
             control.Classes.Add("in-dialog");
 
-            if (control.Parent is FAContentDialog contentDialog)
+            if (control.Parent is ContentDialog contentDialog)
             {
                 contentDialog.Content = null;
             }
 
-            var dialog = new FAContentDialog
+            var dialog = new ContentDialog
             {
                 Content = control,
                 TitleTemplate = new DataTemplate(),
                 PrimaryButtonText = "确定",
-                DefaultButton = FAContentDialogButton.Primary,
+                DefaultButton = ContentDialogButton.Primary,
                 DataContext = this
             };
 
@@ -134,7 +134,7 @@ public abstract class ActionSettingsControlBase : UserControl
     internal bool ShouldShowUndoDeleteButton() => IsUndoDeleteRequested();
     internal object? SettingsInternal { get; set; }
     internal event EventHandler<string>? ActionNameChanged;
-    internal event EventHandler<FAIconSource?>? ActionIconChanged;
+    internal event EventHandler<IconSource?>? ActionIconChanged;
     internal bool IsNewAdded = false;
 
     /// <inheritdoc />

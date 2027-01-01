@@ -3,7 +3,6 @@
              xmlns:ci="using:ClassIsland.Core.Controls"
              xmlns:icons="using:ClassIsland.Core.Icons"
              xmlns:models="using:ClassIsland.Core.Models.UI"
-             xmlns:fa="using:FluentAvalonia.UI.Controls"
              x:Class="ClassIsland.Core.Controls.IconExpressionEditor"
              x:DataType="models:IconExpressionEditorViewModel"
              x:CompileBindings="True">
@@ -12,8 +11,8 @@
                 HorizontalAlignment="Left" ToolTip.Tip="选择图标"
                 AutomationProperties.Name="选择图标">
             <Grid ColumnDefinitions="20,8,12">
-                <fa:FAIconSourceElement IconSource="{Binding Preview}" Width="20" Height="20"
-                                        Classes="repair-fontsize" TextElement.FontSize="20" />
+                <ci:IconSourceElement IconSource="{Binding Preview}" Width="20" Height="20"
+                                      Classes="repair-fontsize" TextElement.FontSize="20" />
                 <ci:FluentIcon Grid.Column="2" Glyph="{x:Static icons:FluentIcons.ChevronDownRegular}"
                                FontSize="12" />
             </Grid>
@@ -28,8 +27,8 @@
                     </Flyout.FlyoutPresenterTheme>
                     <StackPanel x:Name="FlyoutRoot" Width="324" Spacing="12">
                         <Grid ColumnDefinitions="32,12,*" Height="40">
-                            <fa:FAIconSourceElement IconSource="{Binding Preview}" Width="32" Height="32"
-                                                    Classes="repair-fontsize" TextElement.FontSize="32" />
+                            <ci:IconSourceElement IconSource="{Binding Preview}" Width="32" Height="32"
+                                                  Classes="repair-fontsize" TextElement.FontSize="32" />
                             <TabStrip Grid.Column="2" Theme="{StaticResource TabStripStyle}" Classes="compact"
                                       HorizontalAlignment="Stretch" SelectedIndex="{Binding SelectedType, Mode=TwoWay}"
                                       AutomationProperties.Name="图标类型">
@@ -53,29 +52,29 @@
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                IsHitTestVisible="False" />
                             </Grid>
-                            <!-- Seven 36px rows plus 4px inset at each end; keep the viewport finite for virtualization. -->
                             <Panel Height="260">
                                 <ScrollViewer x:Name="IconScrollViewer"
                                               HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                                    <fa:FAItemsRepeater x:Name="IconRepeater" ItemsSource="{Binding FilteredIcons}"
-                                                        VerticalCacheLength="1" Margin="0,4"
-                                                        KeyDown="OnIconKeyDown">
-                                        <fa:FAItemsRepeater.Layout>
-                                            <fa:FAUniformGridLayout Orientation="Horizontal"
-                                                                    MinItemWidth="36" MinItemHeight="36" />
-                                        </fa:FAItemsRepeater.Layout>
-                                        <fa:FAItemsRepeater.ItemTemplate>
+                                    <ItemsControl x:Name="IconRepeater" ItemsSource="{Binding FilteredIcons}"
+                                                  Margin="0,4"
+                                                  KeyDown="OnIconKeyDown">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal" ItemWidth="36" ItemHeight="36" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="models:IconExpressionEditorItem">
                                                 <Button Width="36" Height="36" Padding="7"
                                                         Classes="icon-choice" Classes.selected="{Binding IsSelected}"
                                                         ToolTip.Tip="{Binding Description}" AutomationProperties.Name="{Binding Description}"
                                                         Click="OnIconClick">
-                                                    <fa:FAFontIcon Glyph="{Binding Glyph}" FontFamily="{Binding FontFamily}"
-                                                                   FontSize="20" Width="20" Height="20" />
+                                                    <ci:FontIcon Glyph="{Binding Glyph}" FontFamily="{Binding FontFamily}"
+                                                                 FontSize="20" Width="20" Height="20" />
                                                 </Button>
                                             </DataTemplate>
-                                        </fa:FAItemsRepeater.ItemTemplate>
-                                        <fa:FAItemsRepeater.Styles>
+                                        </ItemsControl.ItemTemplate>
+                                        <ItemsControl.Styles>
                                             <Style Selector="Button.icon-choice">
                                                 <Setter Property="Background" Value="Transparent" />
                                                 <Setter Property="BorderBrush" Value="Transparent" />
@@ -91,8 +90,8 @@
                                                 <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
                                                 <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                                             </Style>
-                                        </fa:FAItemsRepeater.Styles>
-                                    </fa:FAItemsRepeater>
+                                        </ItemsControl.Styles>
+                                    </ItemsControl>
                                 </ScrollViewer>
                                 <StackPanel IsVisible="{Binding HasNoResults}" Spacing="8" Margin="16"
                                             HorizontalAlignment="Center" VerticalAlignment="Center"

@@ -4,7 +4,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ui="clr-namespace:ClassIsland.Controls.UI;assembly=ClassIsland"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
-             xmlns:fa="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="ClassIsland.Android.Controls.UI.AndroidViewHost">
@@ -18,10 +17,10 @@
         <Style Selector="Grid.custom-background NavigationPage#NavigationPage :is(ci|ViewBase)">
             <Setter Property="Background" Value="Transparent"/>
         </Style>
-        <Style Selector="Grid.custom-background NavigationPage#NavigationPage :is(fa|FANavigationView)">
+        <Style Selector="Grid.custom-background NavigationPage#NavigationPage :is(ci|NavigationView)">
             <Setter Property="Background" Value="Transparent"/>
         </Style>
-        <Style Selector="Grid.custom-background NavigationPage#NavigationPage :is(fa|FANavigationView) /template/ Border#ContentGridBorder">
+        <Style Selector="Grid.custom-background NavigationPage#NavigationPage :is(ci|NavigationView) /template/ Border#ContentGridBorder">
             <Setter Property="Background" Value="Transparent"/>
         </Style>
     </UserControl.Styles>

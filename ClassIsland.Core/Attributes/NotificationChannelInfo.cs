@@ -1,7 +1,7 @@
 ﻿namespace ClassIsland.Core.Attributes;
 
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 /// <summary>
 /// 代表提醒渠道信息
@@ -18,7 +18,7 @@ public class NotificationChannelInfo(string guid, string name, string descriptio
     /// <summary>
     /// 渠道图标
     /// </summary>
-    public FAIconSource? IconSource { get; } =
+    public IconSource? IconSource { get; } =
         IconExpressionHelper.TryParseOrNull("\ue02a");
 
     /// <summary>

@@ -8,13 +8,13 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Styling;
+using Avalonia.Themes.Fluent2;
 using Avalonia.Threading;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Models.Theming;
 using ClassIsland.Models;
-using FluentAvalonia.Styling;
-using FluentAvalonia.UI.Media;
+using ClassIsland.Styling;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
@@ -37,7 +37,6 @@ public class ThemeService : IHostedService, IThemeService
     public async Task StopAsync(CancellationToken cancellationToken)
     {
     }
-    
 
     public ILogger<ThemeService> Logger { get; }
 
@@ -157,6 +156,7 @@ public class ThemeService : IHostedService, IThemeService
         {
             if (_settings?.ColorSource == 2)
             {
+                InvalidateCachingStyles();
                 UpdateApplicationAccentBrush();
             }
             UpdateMainWindowTheme();
@@ -224,11 +224,9 @@ public class ThemeService : IHostedService, IThemeService
         if (settings.IsMainWindowThemeOverrideEnabled)
         {
             host.RequestedThemeVariant = GetExplicitThemeVariant(settings.MainWindowTheme)
-                ?? (systemColors?.ContrastPreference == ColorContrastPreference.High
-                    ? FluentAvaloniaTheme.HighContrastTheme
-                    : systemColors?.ThemeVariant == PlatformThemeVariant.Dark
-                        ? ThemeVariant.Dark
-                        : ThemeVariant.Light);
+                ?? (systemColors?.ThemeVariant == PlatformThemeVariant.Dark
+                    ? ThemeVariant.Dark
+                    : ThemeVariant.Light);
         }
         else
         {
@@ -264,15 +262,12 @@ public class ThemeService : IHostedService, IThemeService
 
     private static ResourceDictionary CreateAccentResources(Color accent)
     {
-        // FluentAvalonia's shared brushes resolve colors at the application level.
-        // Supply local brushes as well so dynamic resource lookups keep the override scoped.
-        Color2 color = accent;
-        var light1 = (Color)color.LightenPercent(0.15f);
-        var light2 = (Color)color.LightenPercent(0.30f);
-        var light3 = (Color)color.LightenPercent(0.45f);
-        var dark1 = (Color)color.LightenPercent(-0.15f);
-        var dark2 = (Color)color.LightenPercent(-0.30f);
-        var dark3 = (Color)color.LightenPercent(-0.45f);
+        var light1 = LightenColor(accent, 0.15f);
+        var light2 = LightenColor(accent, 0.30f);
+        var light3 = LightenColor(accent, 0.45f);
+        var dark1 = LightenColor(accent, -0.15f);
+        var dark2 = LightenColor(accent, -0.30f);
+        var dark3 = LightenColor(accent, -0.45f);
 
         return new ResourceDictionary
         {
@@ -290,6 +285,13 @@ public class ThemeService : IHostedService, IThemeService
                 [ThemeVariant.Dark] = CreateAccentBrushes(accent, light2, light3, light3, light2)
             }
         };
+    }
+
+    private static Color LightenColor(Color color, float percent)
+    {
+        var hsl = color.ToHsl();
+        var l = Math.Clamp(hsl.L + hsl.L * percent, 0.0, 1.0);
+        return HslColor.ToRgb(hsl.H, hsl.S, l, hsl.A);
     }
 
     private static ResourceDictionary CreateAccentBrushes(Color accent, Color fill, Color text,
@@ -310,27 +312,47 @@ public class ThemeService : IHostedService, IThemeService
 
     public void SetTheme(int themeMode, Color? primary)
     {
-        var faTheme = FindFluentAvaloniaTheme(Application.Current!.Styles);
-        if (faTheme == null)
+        var fluent2Theme = FindStyle<Fluent2Theme>(Application.Current!.Styles);
+        if (fluent2Theme == null)
         {
             return;
         }
-        
-        var requestedThemeVariant = GetExplicitThemeVariant(themeMode);
 
-        // FluentAvalonia resolves and tracks the concrete system theme itself. Assigning
-        // ThemeVariant.Default here makes Avalonia clear ActualThemeVariant and can re-enter
-        // application resource resolution, eventually causing a stack overflow.
-        faTheme.PreferSystemTheme = requestedThemeVariant == null;
-        if (requestedThemeVariant != null)
+        var requestedThemeVariant = GetExplicitThemeVariant(themeMode);
+        AppBase.Current.RequestedThemeVariant = requestedThemeVariant ?? ThemeVariant.Default;
+
+        if (primary is { } accent)
         {
-            AppBase.Current.RequestedThemeVariant = requestedThemeVariant;
+            SetPaletteAccent(fluent2Theme, ThemeVariant.Light, accent);
+            SetPaletteAccent(fluent2Theme, ThemeVariant.Dark, accent);
+        }
+        else
+        {
+            fluent2Theme.Palettes.Clear();
         }
 
-        faTheme.CustomAccentColor = primary;
-        faTheme.PreferUserAccentColor = primary == null;
-
+        InvalidateCachingStyles();
         UpdateApplicationAccentBrush();
+    }
+
+    private static void SetPaletteAccent(Fluent2Theme theme, ThemeVariant variant, Color accent)
+    {
+        if (theme.Palettes.TryGetValue(variant, out var palette))
+        {
+            palette.Accent = accent;
+        }
+        else
+        {
+            theme.Palettes[variant] = new ColorPaletteResources { Accent = accent };
+        }
+    }
+
+    private static void InvalidateCachingStyles()
+    {
+        if (Application.Current != null)
+        {
+            FindStyle<ResourceLookupCachingStyles>(Application.Current.Styles)?.Invalidate();
+        }
     }
 
     private static ThemeVariant? GetExplicitThemeVariant(int themeMode) => themeMode switch
@@ -342,9 +364,8 @@ public class ThemeService : IHostedService, IThemeService
 
     private static void UpdateApplicationAccentBrush()
     {
-        // 计算应用画刷
         var brush = AppBase.Current.TryFindResource("AccentFillColorSelectedTextBackgroundBrush",
-            ThemeVariant.Default, out var v)
+            AppBase.Current.ActualThemeVariant, out var v)
             ? v as SolidColorBrush
             : null;
         var newBrush = brush == null ? null : new SolidColorBrush(brush.Color, 0.10);
@@ -354,18 +375,16 @@ public class ThemeService : IHostedService, IThemeService
         }
     }
 
-    private static FluentAvaloniaTheme? FindFluentAvaloniaTheme(IStyle root)
+    private static T? FindStyle<T>(IStyle root) where T : class, IStyle
     {
-        // 全局样式外包了一层 ResourceLookupCachingStyles 缓存容器，FluentAvaloniaTheme 嵌套在容器内，
-        // 顶层 OfType 无法找到，需按 IStyle.Children 递归查找（保持先序遍历以维持原顺序语义）。
-        if (root is FluentAvaloniaTheme theme)
+        if (root is T match)
         {
-            return theme;
+            return match;
         }
 
         foreach (var child in root.Children)
         {
-            var found = FindFluentAvaloniaTheme(child);
+            var found = FindStyle<T>(child);
             if (found != null)
             {
                 return found;

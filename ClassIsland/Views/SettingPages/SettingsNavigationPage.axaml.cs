@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +7,6 @@ using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Enums.SettingsWindow;
 using ClassIsland.Core.Models.SettingsWindow;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views.SettingPages;
 
@@ -42,7 +42,7 @@ public partial class SettingsNavigationPage : SettingsPageBase
 
     private void Node_OnClick(object? sender, RoutedEventArgs e)
     {
-        if (sender is FASettingsExpander { DataContext: SettingsNavigationNode node })
+        if (sender is SettingsExpander { DataContext: SettingsNavigationNode node })
         {
             NodeInvoked?.Invoke(this, node);
         }
@@ -53,7 +53,7 @@ internal sealed record SettingsNavigationNode(SettingsPageInfo Page, SettingsPag
     IReadOnlyList<SettingsPageInfo>? Children = null)
 {
     public string Name => Group?.Name ?? Page.Name;
-    public FAIconSource? IconSource => Group == null ? Page.UnSelectedIconSource : Group.IconSource;
+    public IconSource? IconSource => Group == null ? Page.UnSelectedIconSource : Group.IconSource;
     public string? GroupId => Group == null ? null : Page.GroupId;
 }
 

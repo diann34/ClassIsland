@@ -8,7 +8,6 @@ using ClassIsland.Core.Enums.UI;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.UI;
 using ClassIsland.Core.Services.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views;
 

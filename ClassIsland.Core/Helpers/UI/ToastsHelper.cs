@@ -1,6 +1,6 @@
 using Avalonia.Controls;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Models.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Helpers.UI;
 
@@ -72,7 +72,7 @@ public static class ToastsHelper
     {
         return ShowToastRef(control, new ToastMessage(message)
         {
-            Severity = FAInfoBarSeverity.Warning
+            Severity = InfoBarSeverity.Warning
         });
     }
     
@@ -96,7 +96,7 @@ public static class ToastsHelper
     {
         return ShowToastRef(control, new ToastMessage(message)
         {
-            Severity = FAInfoBarSeverity.Error,
+            Severity = InfoBarSeverity.Error,
             Duration = TimeSpan.FromSeconds(10)
         });
     }
@@ -121,7 +121,7 @@ public static class ToastsHelper
     {
         return ShowToastRef(control, new ToastMessage(message)
         {
-            Severity = FAInfoBarSeverity.Success
+            Severity = InfoBarSeverity.Success
         });
     }
     
@@ -149,7 +149,7 @@ public static class ToastsHelper
         {
             Title = title,
             Message = exception.Message,
-            Severity = FAInfoBarSeverity.Error,
+            Severity = InfoBarSeverity.Error,
             AutoClose = false
         };
         control.RaiseEvent(new ShowToastEventArgs(message));

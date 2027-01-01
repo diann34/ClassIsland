@@ -17,7 +17,6 @@ using ClassIsland.Core.Models.UI;
 using ClassIsland.Core.Services.UI;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views;
 

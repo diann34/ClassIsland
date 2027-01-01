@@ -15,7 +15,6 @@
       xmlns:system="clr-namespace:System;assembly=System.Runtime"
       xmlns:converters="clr-namespace:ClassIsland.Converters"
       xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
-      xmlns:controls2="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
       xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
       xmlns:helpers="clr-namespace:ClassIsland.Core.Helpers;assembly=ClassIsland.Core"
       xmlns:enums="clr-namespace:ClassIsland.Core.Enums;assembly=ClassIsland.Core"
@@ -186,21 +185,21 @@
                                 <ci:IconText Glyph="&#xE0BD;" Text="重启以应用更改"/>
                             </Button>
                         </WrapPanel>
-                        <controls2:FAInfoBar Message="此插件未声明支持当前所运行的操作系统。此插件可能不能正常按预期工作。"
+                        <ci:InfoBar Message="此插件未声明支持当前所运行的操作系统。此插件可能不能正常按预期工作。"
                                            Severity="Warning"
                                            IsOpen="{Binding IsNotSupportCurrentOS}"> 
-                        </controls2:FAInfoBar>
+                        </ci:InfoBar>
                         <!-- Download Progresses -->
                         <DockPanel Margin="0 4 0 0" IsVisible="{Binding DownloadProgress.IsDownloading, FallbackValue={x:False}}">
                             <ProgressBar Value="{Binding DownloadProgress.Progress}"/>
                         </DockPanel>
-                        <controls2:FAInfoBar Message="无法安装插件，请检查您的网络连接。更换插件镜像源可能可以解决此问题。"
+                        <ci:InfoBar Message="无法安装插件，请检查您的网络连接。更换插件镜像源可能可以解决此问题。"
                                            Severity="Error"
                                            IsOpen="{Binding DownloadProgress.Exception, Mode=OneWay, Converter={x:Static ObjectConverters.IsNotNull}}">
-                            <controls2:FAInfoBar.ActionButton>
+                            <ci:InfoBar.ActionButton>
                                 <HyperlinkButton Click="MenuItemManagePluginSources_OnClick">更换插件镜像源</HyperlinkButton>
-                            </controls2:FAInfoBar.ActionButton>
-                        </controls2:FAInfoBar>
+                            </ci:InfoBar.ActionButton>
+                        </ci:InfoBar>
                         
                     </StackPanel>
                     <Button Grid.Column="1" VerticalAlignment="Top"
@@ -517,7 +516,7 @@
                 <Grid RowDefinitions="Auto,*">
                     <StackPanel Grid.Row="0">
                         <Grid Margin="4 0">
-                            <TextBox Watermark="搜索插件…"
+                            <TextBox PlaceholderText="搜索插件…"
                                      Text="{Binding ViewModel.PluginFilterText, UpdateSourceTrigger=PropertyChanged}"
                                      KeyDown="TextBoxFilter_OnKeyDown"
                                      Padding="26 4"
@@ -728,10 +727,10 @@
                                                     </MultiBinding>
                                                 </Button.IsVisible>
                                             </Button>
-                                            <controls2:FAProgressRing Width="28" Height="28" MinWidth="0" MinHeight="0" IsIndeterminate="False"
-                                                                    IsVisible="{Binding Value.DownloadProgress.IsDownloading, FallbackValue={x:False}}"
-                                                                    Value="{Binding Value.DownloadProgress.Progress}"
-                                                                    Maximum="100"/>
+                                            <ProgressBar Width="28" Height="4" MinWidth="0" MinHeight="0" VerticalAlignment="Center" IsIndeterminate="False"
+                                                         IsVisible="{Binding Value.DownloadProgress.IsDownloading, FallbackValue={x:False}}"
+                                                         Value="{Binding Value.DownloadProgress.Progress}"
+                                                         Maximum="100"/>
                                         </Panel>
                                         <Button
                                             ToolTip.Tip="重启以应用更改"
@@ -826,7 +825,7 @@
             <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
                     Opacity="0.8"/>
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                <controls2:FAProgressRing IsIndeterminate="True" Width="64" Height="64" />
+                <ci:ExpressiveLoadingIndicator Width="64" Height="64" />
                 <TextBlock Text="正在解析..." 
                            Margin="0 16 0 0" 
                            HorizontalAlignment="Center"

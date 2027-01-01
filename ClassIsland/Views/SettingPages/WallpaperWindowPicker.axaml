@@ -43,7 +43,7 @@
             </ListBox.ItemTemplate>
         </ListBox>
         <ci:Field Grid.Row="2" Label="窗口类名">
-            <TextBox x:Name="ClassNameInput" Watermark="留空时使用系统桌面窗口"
+            <TextBox x:Name="ClassNameInput" PlaceholderText="留空时使用系统桌面窗口"
                      AutomationProperties.Name="窗口类名"/>
         </ci:Field>
         <Separator Grid.Row="3" Margin="0 4"/>

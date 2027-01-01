@@ -1,5 +1,5 @@
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Models.SettingsWindow;
 
@@ -16,7 +16,7 @@ public class SettingsPageGroupInfo
     /// <summary>
     /// 分类图标源
     /// </summary>
-    public FAIconSource? IconSource => IconExpressionHelper.TryParseOrNull(IconExpression);
+    public IconSource? IconSource => IconExpressionHelper.TryParseOrNull(IconExpression);
     
     /// <summary>
     /// 分类名称

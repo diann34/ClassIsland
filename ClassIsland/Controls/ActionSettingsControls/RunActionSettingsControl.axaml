@@ -32,7 +32,7 @@
                      Grid.Column="1"
                      Margin="0 0 0 2"
                      Text="{Binding Settings.Value, Mode=TwoWay}"
-                     Watermark="{Binding $parent[local:RunActionSettingsControl].Watermark}"
+                     PlaceholderText="{Binding $parent[local:RunActionSettingsControl].Watermark}"
                      ToolTip.Tip="{Binding $parent[local:RunActionSettingsControl].Watermark}"
                      Tag="{Binding ElementName=FileSelectorButton, Path=IsVisible}">
                 <TextBox.Styles>
@@ -59,7 +59,7 @@
                      Grid.Column="1"
                      Text="{Binding Settings.Args, Mode=TwoWay}"
                      IsVisible="{Binding $parent[local:RunActionSettingsControl].IsApplication}"
-                     Watermark="（可选）应用程序启动参数"
+                     PlaceholderText="（可选）应用程序启动参数"
                      ToolTip.Tip="（可选）应用程序启动参数" />
         </Grid>
     </Panel>

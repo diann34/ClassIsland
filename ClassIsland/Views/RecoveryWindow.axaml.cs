@@ -7,7 +7,6 @@ using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.ViewModels;
 using ClassIsland.Views.RecoveryPages;
-using FluentAvalonia.UI.Navigation;
 
 namespace ClassIsland.Views;
 
@@ -28,7 +27,6 @@ public partial class RecoveryWindow : ViewBase
     {
         Instance = this;
         InitializeComponent();
-        FaFrameLifetimeHelper.Attach(MainFrame);
         DataContext = this;
     }
 
@@ -37,15 +35,8 @@ public partial class RecoveryWindow : ViewBase
         AppBase.Current.Stop();
     }
 
-    private void ButtonGoBack_OnClick(object sender, RoutedEventArgs e)
-    {
-        MainFrame.GoBack();
-    }
-
     private void RecoveryWindow_OnLoaded(object sender, RoutedEventArgs e)
     {
-        MainFrame.Navigated += NavigationServiceOnNavigated;
-
         var home = new HomePage()
         {
             MainFrame = MainFrame
@@ -59,10 +50,5 @@ public partial class RecoveryWindow : ViewBase
             : (Avalonia.Controls.UserControl)home;
         initialPage.Loaded += (o, args) => CompleteInitialized?.Invoke(this, EventArgs.Empty);
         MainFrame.Content = initialPage;
-    }
-
-    private void NavigationServiceOnNavigated(object sender, FANavigationEventArgs e)
-    {
-        ViewModel.CanGoBack = MainFrame.CanGoBack;
     }
 }

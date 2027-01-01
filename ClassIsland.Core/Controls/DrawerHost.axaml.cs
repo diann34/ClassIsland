@@ -13,7 +13,6 @@ using Avalonia.Rendering.Composition;
 using Avalonia.Rendering.Composition.Animations;
 using Avalonia.Threading;
 using ClassIsland.Core.Abstractions.Services;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls;
 
@@ -76,7 +75,7 @@ public class DrawerHost : ContentControl
     private ContentPresenter? _contentPresenter;
     private ContentPresenter? _drawerContentPresenter;
     private Grid? _drawerLoadingIndicatorHost;
-    private FAProgressRing? _drawerLoadingIndicator;
+    private ExpressiveLoadingIndicator? _drawerLoadingIndicator;
     private Border? _ignoreLayer;
     private Border? _drawerContentBorder;
     private CompositionVisual? _contentPresenterVisual;
@@ -171,7 +170,7 @@ public class DrawerHost : ContentControl
         }
         _drawerContentPresenter = drawerContentPresenter;
         _drawerLoadingIndicatorHost = e.NameScope.Find<Grid>("PART_DrawerLoadingIndicatorHost");
-        _drawerLoadingIndicator = e.NameScope.Find<FAProgressRing>("PART_DrawerLoadingIndicator");
+        _drawerLoadingIndicator = e.NameScope.Find<ExpressiveLoadingIndicator>("PART_DrawerLoadingIndicator");
         _ignoreLayer = e.NameScope.Find<Border>("PART_IgnoreLayer");
         _drawerContentBorder = e.NameScope.Find<Border>("PART_DrawerContentBorder");
 

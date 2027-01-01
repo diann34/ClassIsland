@@ -10,8 +10,6 @@ using ClassIsland.Core.Enums.SettingsWindow;
 using ClassIsland.Core.Models.SettingsWindow;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels.SettingsPages;
-using FluentAvalonia.UI.Controls;
-using FluentAvalonia.UI.Navigation;
 
 namespace ClassIsland.Views.SettingPages;
 

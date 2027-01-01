@@ -3,7 +3,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
-             xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              xmlns:views="clr-namespace:ClassIsland.Views"
              xmlns:welcomePages="clr-namespace:ClassIsland.Views.WelcomePages"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -18,10 +17,10 @@
         <TextBlock Text="调整 ClassIsland 主界面的外观。" HorizontalAlignment="Center"
                    Margin="0 0 0 8"/>
         
-        <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xF4D1;}"
+        <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xF4D1;}"
                                     Header="界面缩放"
                                     Description="主界面的缩放大小。">
-            <controls:FASettingsExpander.Footer>
+            <ci:SettingsExpander.Footer>
                 <Slider Width="180" Minimum="0.75" Maximum="2.5"
                         VerticalAlignment="Center"
                         Classes="auto-tooltip"
@@ -30,27 +29,27 @@
                         TickFrequency="0.05"
                         TickPlacement="None"
                         IsSnapToTickEnabled="True"/>
-            </controls:FASettingsExpander.Footer>
-        </controls:FASettingsExpander>
+            </ci:SettingsExpander.Footer>
+        </ci:SettingsExpander>
         <!-- 背景不透明度 -->
-        <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xF37D;}"
+        <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xF37D;}"
                                     Header="背景不透明度"
                                     Description="主界面背景的不透明度。">
-            <controls:FASettingsExpander.Footer>
+            <ci:SettingsExpander.Footer>
                 <Slider Width="180" Minimum="0" Maximum="1"
                         Classes="auto-tooltip"
                         ci:SliderDragTooltipAssist.StringFormat="F2"
                         Value="{Binding ViewModel.SettingsService.Settings.Opacity}"
                         TickFrequency="0.05"
                         IsSnapToTickEnabled="True"/>
-            </controls:FASettingsExpander.Footer>
-        </controls:FASettingsExpander>
+            </ci:SettingsExpander.Footer>
+        </ci:SettingsExpander>
             
         <!-- 圆角半径 -->
-        <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xF031;}"
+        <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xF031;}"
                                     Header="圆角半径"
                                     Description="主界面圆角半径，调至最大数值时左右边缘为半圆。">
-            <controls:FASettingsExpander.Footer>
+            <ci:SettingsExpander.Footer>
                 <Slider Grid.Row="0" Width="180" Minimum="0" Maximum="20"
                         Value="{Binding ViewModel.SettingsService.Settings.RadiusX}"
                         TickFrequency="0.5"
@@ -58,8 +57,8 @@
                         Classes="auto-tooltip"
                         IsSnapToTickEnabled="True"
                         VerticalAlignment="Center"/>
-            </controls:FASettingsExpander.Footer>
-        </controls:FASettingsExpander>
+            </ci:SettingsExpander.Footer>
+        </ci:SettingsExpander>
         
         <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
             <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateBackCommand}"

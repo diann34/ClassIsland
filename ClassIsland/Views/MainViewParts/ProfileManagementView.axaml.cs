@@ -15,7 +15,6 @@ using ClassIsland.Services;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels;
 using ClassIsland.ViewModels.MainViewParts;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views.MainViewParts;
 
@@ -49,15 +48,15 @@ public partial class ProfileManagementView : ViewBase
         _isSwitching = true;
         try
         {
-            var result = await new FAContentDialog
+            var result = await new ContentDialog
             {
                 Title = "切换档案",
                 Content = $"切换到“{entry.Name}”需要重启应用。是否继续？",
                 PrimaryButtonText = "切换并重启",
                 SecondaryButtonText = "取消",
-                DefaultButton = FAContentDialogButton.Primary
+                DefaultButton = ContentDialogButton.Primary
             }.ShowAsyncAuto();
-            if (result != FAContentDialogResult.Primary)
+            if (result != ContentDialogResult.Primary)
             {
                 RefreshProfiles();
                 return;
@@ -102,15 +101,15 @@ public partial class ProfileManagementView : ViewBase
     private async Task CreateProfileAsync()
     {
         var box = new TextBox();
-        var result = await new FAContentDialog
+        var result = await new ContentDialog
         {
             Title = "新建档案",
             Content = new Field { Label = "档案名称", Content = box, Suffix = ".json" },
             PrimaryButtonText = "新建",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto();
-        if (result != FAContentDialogResult.Primary || string.IsNullOrWhiteSpace(box.Text))
+        if (result != ContentDialogResult.Primary || string.IsNullOrWhiteSpace(box.Text))
         {
             return;
         }
@@ -163,15 +162,15 @@ public partial class ProfileManagementView : ViewBase
             return;
         }
         var box = new TextBox { Text = Path.GetFileNameWithoutExtension(name) };
-        var result = await new FAContentDialog
+        var result = await new ContentDialog
         {
             Title = "重命名档案",
             Content = new Field { Label = "档案名称", Content = box, Suffix = ".json" },
             PrimaryButtonText = "重命名",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto();
-        if (result != FAContentDialogResult.Primary || string.IsNullOrWhiteSpace(box.Text))
+        if (result != ContentDialogResult.Primary || string.IsNullOrWhiteSpace(box.Text))
         {
             return;
         }
@@ -218,15 +217,15 @@ public partial class ProfileManagementView : ViewBase
             return;
         }
 
-        var result = await new FAContentDialog
+        var result = await new ContentDialog
         {
             Title = "删除档案",
             Content = $"确定要删除“{name}”吗？此操作无法撤销。",
             PrimaryButtonText = "删除",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto();
-        if (result != FAContentDialogResult.Primary)
+        if (result != ContentDialogResult.Primary)
         {
             return;
         }

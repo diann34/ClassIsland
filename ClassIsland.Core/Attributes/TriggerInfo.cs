@@ -1,7 +1,7 @@
 ﻿namespace ClassIsland.Core.Attributes;
 
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 /// <summary>
 /// 自动化触发器信息。
@@ -25,7 +25,7 @@ public class TriggerInfo(string id, string name, string iconExpression = "\uED55
     /// <summary>
     /// 触发器图标
     /// </summary>
-    public FAIconSource? IconSource { get; } = IconExpressionHelper.TryParseOrNull(iconExpression);
+    public IconSource? IconSource { get; } = IconExpressionHelper.TryParseOrNull(iconExpression);
 
     /// <summary>
     /// 触发器类型

@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,7 +16,6 @@ using ClassIsland.Shared;
 using ClassIsland.Shared.Models.Profile;
 using ClassIsland.ViewModels;
 using ClassIsland.Views;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Controls;
 
@@ -127,15 +127,15 @@ public sealed partial class ClassPlanGroupItemControl : UserControl, INotifyProp
 
     private async void MenuItemDisband_OnClick(object sender, RoutedEventArgs e)
     {
-        var result = await new FAContentDialog()
+        var result = await new ContentDialog()
         {
             Title = "解散课表群",
             Content = this.FindResource("DisbandConfirmDialog"),
             PrimaryButtonText = "解散",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
-        if (result != FAContentDialogResult.Primary)
+        if (result != ContentDialogResult.Primary)
         {
             return;
         }
@@ -145,15 +145,15 @@ public sealed partial class ClassPlanGroupItemControl : UserControl, INotifyProp
 
     private async void MenuItemDelete_OnClick(object sender, RoutedEventArgs e)
     {
-        var result = await new FAContentDialog()
+        var result = await new ContentDialog()
         {
             Title = "解散课表群",
             Content = this.FindResource("DeleteConfirmDialog"),
             PrimaryButtonText = "删除",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
-        if (result != FAContentDialogResult.Primary)
+        if (result != ContentDialogResult.Primary)
         {
             return;
         }

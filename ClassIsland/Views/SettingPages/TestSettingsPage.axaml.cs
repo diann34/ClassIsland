@@ -1,12 +1,8 @@
 using System;
-using System.Windows;
 using Avalonia;
-using Avalonia.Interactivity;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Enums.SettingsWindow;
-using ClassIsland.Core.Models.SettingsWindow;
-using FluentAvalonia.UI.Navigation;
 
 namespace ClassIsland.Views.SettingPages;
 
@@ -32,26 +28,5 @@ public partial class TestSettingsPage : SettingsPageBase
         throw new Exception();
     }
 
-    // private void OnLoaded(object sender, RoutedEventArgs e)
-    // {
-    //     var navigationService = NavigationService.GetNavigationService(this);
-    //     navigationService!.Navigated += OnNavigated;
-    // }
-    //
-    // private void OnNavigated(object sender, FANavigationEventArgs args)
-    // {
-    //     NavigationUri = (args.ExtraData as SettingsWindowNavigationData)?.NavigateUri;
-    // }
-    //
-    // private void ButtonBase_OnClick(object sender, RoutedEventArgs e)
-    // {
-    //     NavigationService!.Navigate(new Page());
-    // }
-    //
-    // private void TestSettingsPage_OnUnloaded(object sender, RoutedEventArgs e)
-    // {
-    //     var navigationService = NavigationService.GetNavigationService(this);
-    //     navigationService!.Navigated -= OnNavigated;
-    // }
 }
 

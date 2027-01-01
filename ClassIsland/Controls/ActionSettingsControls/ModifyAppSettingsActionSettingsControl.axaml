@@ -25,7 +25,7 @@
                 <TextBox x:Name="SearchSettingsTextBox"
                          Grid.Row="1"
                          TextChanged="SearchSettingsTextBox_OnTextChanged"
-                         Watermark="搜索应用设置…" />
+                         PlaceholderText="搜索应用设置…" />
                 <ListBox Grid.Row="2"
                          Margin="0 8 0 0"
                          AutoScrollToSelectedItem="True"

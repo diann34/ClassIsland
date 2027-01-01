@@ -30,7 +30,6 @@ using ClassIsland.Shared;
 using ClassIsland.Shared.Helpers;
 using ClassIsland.ViewModels.SettingsPages;
 using CommunityToolkit.Mvvm.Input;
-using FluentAvalonia.UI.Controls;
 using ReactiveUI;
 
 namespace ClassIsland.Views.SettingPages;
@@ -84,10 +83,10 @@ public partial class ComponentsSettingsPage : SettingsPageBase
         {
             Text = ""
         };
-        var dialogResult = await new FAContentDialog()
+        var dialogResult = await new ContentDialog()
         {
             Title = "创建组件配置",
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             PrimaryButtonText = "创建",
             SecondaryButtonText = "取消",
             Content = new Field()
@@ -101,7 +100,7 @@ public partial class ComponentsSettingsPage : SettingsPageBase
         ViewModel.CreateProfileName = textBox.Text;
         var path = Path.Combine(ClassIsland.Services.ComponentsService.ComponentSettingsPath,
             ViewModel.CreateProfileName + ".json");
-        if (dialogResult != FAContentDialogResult.Primary || File.Exists(path))
+        if (dialogResult != ContentDialogResult.Primary || File.Exists(path))
         {
             return;
         }

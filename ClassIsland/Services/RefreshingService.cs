@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using System.Threading.Tasks;
 using ClassIsland.Core;
@@ -7,7 +8,6 @@ using ClassIsland.Platforms.Abstraction.Models;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Helpers;
 using ClassIsland.Views;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Services;
 
@@ -74,15 +74,15 @@ public class RefreshingService(SettingsService settingsService, IExactTimeServic
 
     public async Task<bool> ShowOnboardingDialog(bool isTest=false)
     {
-        var r = await new FATaskDialog()
+        var r = await new TaskDialog()
         {
             Header = SettingsService.Settings.OnboardingToastTitle,
             Content = SettingsService.Settings.OnboardingToastBody,
             Buttons =
             [
-                new FATaskDialogButton("退出并不再显示", 0),
-                new FATaskDialogButton("以后再说", 1),
-                new FATaskDialogButton("好",2)
+                new TaskDialogButton("退出并不再显示", 0),
+                new TaskDialogButton("以后再说", 1),
+                new TaskDialogButton("好",2)
                 {
                     IsDefault = true
                 },

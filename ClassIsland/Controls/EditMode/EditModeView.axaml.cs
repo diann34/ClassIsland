@@ -27,7 +27,6 @@ using ClassIsland.Shared;
 using ClassIsland.Shared.Helpers;
 using ClassIsland.ViewModels.EditMode;
 using CommunityToolkit.Mvvm.Input;
-using FluentAvalonia.UI.Controls;
 using ReactiveUI;
 
 namespace ClassIsland.Controls.EditMode;
@@ -276,10 +275,10 @@ public partial class EditModeView : UserControl
         {
             Text = ""
         };
-        var dialogResult = await new FAContentDialog()
+        var dialogResult = await new ContentDialog()
         {
             Title = "创建组件配置",
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             PrimaryButtonText = "创建",
             SecondaryButtonText = "取消",
             Content = new Field()
@@ -293,7 +292,7 @@ public partial class EditModeView : UserControl
         ViewModel.CreateProfileName = textBox.Text;
         var path = Path.Combine(ClassIsland.Services.ComponentsService.ComponentSettingsPath,
             ViewModel.CreateProfileName + ".json");
-        if (dialogResult != FAContentDialogResult.Primary || File.Exists(path))
+        if (dialogResult != ContentDialogResult.Primary || File.Exists(path))
         {
             return;
         }
@@ -323,22 +322,22 @@ public partial class EditModeView : UserControl
         {
             this.ShowToast(new ToastMessage("无法删除已加载或将要加载的组件配置。")
             {
-                Severity = FAInfoBarSeverity.Warning
+                Severity = InfoBarSeverity.Warning
             });
             return;
         }
 
         var textBox = new TextBox();
-        var r = await new FAContentDialog()
+        var r = await new ContentDialog()
         {
             Title = "删除组件配置",
             Content = $"您确定要删除组件配置 {name} 吗？此操作无法撤销，组件配置内的组件信息都将被删除！",
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             PrimaryButtonText = "删除",
             SecondaryButtonText = "取消"
         }.ShowAsyncAuto();
 
-        if (r == FAContentDialogResult.Primary)
+        if (r == ContentDialogResult.Primary)
         {
             File.Delete(path);
         }
@@ -353,7 +352,7 @@ public partial class EditModeView : UserControl
         {
             Text = name
         };
-        var r = await new FAContentDialog()
+        var r = await new ContentDialog()
         {
             Title = "重命名组件配置方案",
             Content = new Field()
@@ -362,14 +361,14 @@ public partial class EditModeView : UserControl
                 Label = "组件配置方案名称",
                 Suffix = ".json"
             },
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             PrimaryButtonText = "重命名",
             SecondaryButtonText = "取消"
         }.ShowAsyncAuto();
 
         var raw = Path.Combine(Services.ComponentsService.ComponentSettingsPath, $"{name}.json");
         var path = Path.Combine(Services.ComponentsService.ComponentSettingsPath, $"{textBox.Text}.json");
-        if (r != FAContentDialogResult.Primary || !File.Exists(raw))
+        if (r != ContentDialogResult.Primary || !File.Exists(raw))
         {
             return;
         }
@@ -379,7 +378,7 @@ public partial class EditModeView : UserControl
             this.ShowToast(new ToastMessage()
             {
                 Message = "无法重命名组件配置，因为已存在一个相同名称的组件配置。",
-                Severity = FAInfoBarSeverity.Warning
+                Severity = InfoBarSeverity.Warning
             });
             return;
         }

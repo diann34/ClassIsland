@@ -61,7 +61,7 @@ public partial class ActionItemControl : UserControl
     }
 
     void ControlOnActionNameChanged(object? sender, string e) => ActionInfoIconText.Text = e;
-    void ControlOnActionIconChanged(object? sender, FluentAvalonia.UI.Controls.FAIconSource? e) =>
+    void ControlOnActionIconChanged(object? sender, IconSource? e) =>
         ActionInfoIconText.IconSource = e;
 
 

@@ -5,7 +5,6 @@
          xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
          xmlns:behaviors="clr-namespace:ClassIsland.Behaviors"
          xmlns:converters="clr-namespace:ClassIsland.Converters"
-         xmlns:styling="clr-namespace:FluentAvalonia.Styling;assembly=FluentAvalonia"
          xmlns:cstyling="clr-namespace:ClassIsland.Styling"
          xmlns:enums="clr-namespace:ClassIsland.Core.Enums;assembly=ClassIsland.Core"
          Name="ClassIsland">
@@ -16,8 +15,9 @@
     </NativeMenu.Menu>
     <ci:AppBase.Styles>
         <cstyling:ResourceLookupCachingStyles>
-            <styling:FluentAvaloniaTheme CustomAccentColor="DodgerBlue"
-                                         TextVerticalAlignmentOverrideBehavior="AlwaysEnabled"/>
+            <Fluent2Theme />
+            <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent2.axaml"/>
+            <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
 
             <StyleInclude Source="avares://ClassIsland.Core/StylesBase.axaml"/>
             <StyleInclude Source="/Controls/ScheduleDataGrid/ScheduleDataGridCellControl.axaml"/>

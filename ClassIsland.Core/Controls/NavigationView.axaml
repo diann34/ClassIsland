@@ -1,0 +1,189 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ci="http://classisland.tech/schemas/xaml/core">
+    <Styles.Resources>
+        <ControlTheme x:Key="{x:Type ci:NavigationViewItemSeparator}" TargetType="ci:NavigationViewItemSeparator">
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Margin" Value="12,4" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <ControlTheme x:Key="{x:Type ci:NavigationViewItemHeader}" TargetType="ci:NavigationViewItemHeader">
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Margin" Value="16,8,16,4" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      TextElement.FontSize="12"
+                                      TextElement.FontWeight="SemiBold"
+                                      TextElement.Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <ControlTheme x:Key="{x:Type ci:NavigationViewItem}" TargetType="ci:NavigationViewItem">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="Margin" Value="4,2" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <StackPanel Spacing="0">
+                        <Border Name="PART_ItemRoot"
+                                MinHeight="{TemplateBinding MinHeight}"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="10,6">
+                            <Grid ColumnDefinitions="Auto,24,*,Auto">
+                                <Border Name="SelectionPipe"
+                                        Grid.Column="0"
+                                        Width="3"
+                                        Height="16"
+                                        CornerRadius="2"
+                                        Margin="-6,0,6,0"
+                                        VerticalAlignment="Center"
+                                        Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                        Opacity="0" />
+                                <ci:IconSourceElement Name="ItemIcon"
+                                                      Grid.Column="1"
+                                                      Width="18"
+                                                      Height="18"
+                                                      VerticalAlignment="Center"
+                                                      HorizontalAlignment="Center"
+                                                      TextElement.FontSize="18"
+                                                      IconSource="{TemplateBinding IconSource}" />
+                                <ContentPresenter Name="ContentPresenter"
+                                                  Grid.Column="2"
+                                                  Margin="10,0,0,0"
+                                                  VerticalAlignment="Center"
+                                                  Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                <ci:FluentIcon Name="ExpandChevron"
+                                               Grid.Column="3"
+                                               Margin="8,0,2,0"
+                                               FontSize="12"
+                                               VerticalAlignment="Center"
+                                               Glyph="{x:Static ci:FluentIcons.ChevronDownRegular}"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                               IsVisible="False" />
+                            </Grid>
+                        </Border>
+                        <ItemsControl Name="ChildrenItemsHost"
+                                      ItemsSource="{Binding MenuItems, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Margin="24,0,0,0"
+                                      IsVisible="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Spacing="0" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter>
+
+            <Style Selector="^ /template/ Border#PART_ItemRoot:pointerover">
+                <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#PART_ItemRoot">
+                <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+            </Style>
+            <Style Selector="^:selected /template/ Border#PART_ItemRoot">
+                <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            </Style>
+            <Style Selector="^:selected /template/ Border#SelectionPipe">
+                <Setter Property="Opacity" Value="1" />
+            </Style>
+            <Style Selector="^:child-selected:not(:expanded) /template/ Border#SelectionPipe">
+                <Setter Property="Opacity" Value="1" />
+            </Style>
+            <Style Selector="^:has-children /template/ ci|FluentIcon#ExpandChevron">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^:expanded /template/ ci|FluentIcon#ExpandChevron">
+                <Setter Property="Glyph" Value="{x:Static ci:FluentIcons.ChevronUpRegular}" />
+            </Style>
+            <Style Selector="^:has-children:expanded:not(:compact) /template/ ItemsControl#ChildrenItemsHost">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^:compact /template/ ContentPresenter#ContentPresenter">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^:compact /template/ ci|FluentIcon#ExpandChevron">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="{x:Type ci:NavigationView}" TargetType="ci:NavigationView">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <SplitView Name="PART_SplitView"
+                               IsPaneOpen="{Binding IsPaneOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                               DisplayMode="{TemplateBinding EffectiveSplitViewDisplayMode}"
+                               OpenPaneLength="{TemplateBinding OpenPaneLength}"
+                               CompactPaneLength="{TemplateBinding CompactPaneLength}"
+                               PaneBackground="Transparent">
+                        <SplitView.Pane>
+                            <Grid Name="PaneContentGrid" RowDefinitions="Auto,*">
+                                <Button Name="PART_PaneToggleButton"
+                                        Grid.Row="0"
+                                        Margin="4,4"
+                                        HorizontalAlignment="Left"
+                                        Theme="{StaticResource PaneToggleButtonStyle}"
+                                        IsVisible="{TemplateBinding IsPaneToggleButtonVisible}">
+                                    <ci:FluentIcon Glyph="{x:Static ci:FluentIcons.NavigationRegular}" FontSize="16" />
+                                </Button>
+                                <ScrollViewer Grid.Row="1"
+                                              HorizontalScrollBarVisibility="Disabled"
+                                              VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl Name="PART_MenuItemsHost"
+                                                  Margin="0,0,0,8"
+                                                  ItemsSource="{TemplateBinding MenuItems}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Spacing="0" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </SplitView.Pane>
+                        <SplitView.Content>
+                            <Border Name="ContentGridBorder"
+                                    ClipToBounds="True"
+                                    CornerRadius="8,0,0,0"
+                                    Background="{DynamicResource LayerFillColorDefaultBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1,1,0,0">
+                                <Grid RowDefinitions="Auto,*">
+                                    <ContentControl Name="HeaderContent"
+                                                    Grid.Row="0"
+                                                    Content="{TemplateBinding Header}"
+                                                    ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                                    Theme="{StaticResource NavigationViewTitleHeaderContentControlTextStyle}"
+                                                    IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                    <ContentPresenter Name="ContentPresenter"
+                                                      Grid.Row="1"
+                                                      Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                </Grid>
+                            </Border>
+                        </SplitView.Content>
+                    </SplitView>
+                </ControlTemplate>
+            </Setter>
+
+            <Style Selector="^:minimal /template/ Border#ContentGridBorder">
+                <Setter Property="CornerRadius" Value="0" />
+                <Setter Property="BorderThickness" Value="0,1,0,0" />
+            </Style>
+        </ControlTheme>
+    </Styles.Resources>
+</Styles>

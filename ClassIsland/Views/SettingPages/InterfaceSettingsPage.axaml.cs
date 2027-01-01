@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using System.Globalization;
 using System.Linq;
@@ -18,7 +19,6 @@ using ClassIsland.Platforms.Abstraction;
 using ClassIsland.Platforms.Abstraction.Models;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels.SettingsPages;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views.SettingPages;
 
@@ -126,7 +126,7 @@ public partial class InterfaceSettingsPage : SettingsPageBase
         ViewModel.AccentError = null;
         if (sender is ComboBox combo && AccentSourceSettings is { } expander)
         {
-            expander.SetCurrentValue(FASettingsExpander.IsExpandedProperty, combo.SelectedIndex switch
+            expander.SetCurrentValue(SettingsExpander.IsExpandedProperty, combo.SelectedIndex switch
             {
                 0 => true,
                 1 => ViewModel.AccentPicker.SupportsWallpaper,

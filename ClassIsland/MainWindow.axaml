@@ -20,7 +20,6 @@
         xmlns:componentModel="clr-namespace:System.ComponentModel;assembly=WindowsBase"
         xmlns:enums="clr-namespace:ClassIsland.Shared.Enums;assembly=ClassIsland.Shared"
         xmlns:editMode="clr-namespace:ClassIsland.Controls.EditMode"
-        xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
         d:DataContext="{d:DesignInstance local:MainWindow}"
         d:Width="600"
         SizeChanged="MainWindow_OnSizeChanged"
@@ -508,7 +507,7 @@
                                                                                 Command="{Binding $parent[local:MainWindow].CloseContainerComponentCommand}"
                                                                                 CommandParameter="{Binding}" />
                                                                     </ci:TutorialBarrier>
-                                                                    <controls1:FAIconSourceElement
+                                                                    <ci:IconSourceElement
                                                                         IconSource="{Binding Settings.AssociatedComponentInfo.IconSource}"
                                                                         VerticalAlignment="Center" Height="16"
                                                                         Width="16"

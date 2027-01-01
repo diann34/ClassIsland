@@ -86,7 +86,17 @@ public partial class IconExpressionEditor : UserControl
         var button = (e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Button>().FirstOrDefault();
         if (button?.DataContext is not IconExpressionEditorItem item)
             return;
-        var index = IconRepeater.GetElementIndex(button);
+        var index = -1;
+        for (var i = 0; i < _viewModel.FilteredIcons.Count; i++)
+        {
+            if (ReferenceEquals(_viewModel.FilteredIcons[i], item))
+            {
+                index = i;
+                break;
+            }
+        }
+        if (index < 0)
+            return;
         var columns = Math.Max(1, (int)(IconRepeater.Bounds.Width / 36));
         var target = e.Key switch
         {
@@ -112,11 +122,11 @@ public partial class IconExpressionEditor : UserControl
 
     private void FocusIcon(int index)
     {
-        var element = IconRepeater.GetOrCreateElement(index);
-        // Newly realized elements need a layout pass before their scroll target is known.
+        var container = IconRepeater.ContainerFromIndex(index);
         IconRepeater.UpdateLayout();
-        element.BringIntoView();
-        element.Focus(NavigationMethod.Directional);
+        var button = container?.GetSelfAndVisualDescendants().OfType<Button>().FirstOrDefault() ?? container;
+        button?.BringIntoView();
+        button?.Focus(NavigationMethod.Directional);
     }
 
     private async void OnBrowseClick(object? sender, RoutedEventArgs e)

@@ -8,7 +8,6 @@
                                 xmlns:controls1="clr-namespace:ClassIsland.Core.Controls;assembly=ClassIsland.Core"
                                 xmlns:ci="http://classisland.tech/schemas/xaml/core"
                                 xmlns:attachedSettings="clr-namespace:ClassIsland.Models.AttachedSettings"
-                                xmlns:controls2="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
                                 xmlns:profile="clr-namespace:ClassIsland.Shared.Models.Profile;assembly=ClassIsland.Shared"
                                 xmlns:enums="clr-namespace:ClassIsland.Core.Enums;assembly=ClassIsland.Core"
                                 mc:Ignorable="d"
@@ -40,9 +39,8 @@
 
                     <!-- 准备上课提醒时间 -->
                     <controls1:Field Suffix="秒" Label="准备上课提醒时间">
-                        <controls2:FANumberBox Maximum="3600" Minimum="0"
-                                             Value="{Binding Settings.ClassPreparingDeltaTime, Converter={x:Static ci:NotNaNConverter.Instance}}"
-                                             SpinButtonPlacementMode="Compact" />
+                        <NumericUpDown Maximum="3600" Minimum="0"
+                                             Value="{Binding Settings.ClassPreparingDeltaTime, Converter={x:Static ci:NotNaNConverter.Instance}}" />
                     </controls1:Field>
 
                     <!-- 准备上课遮罩文字 -->
@@ -53,7 +51,7 @@
                     <!-- 准备上课提醒文字 -->
                     <controls1:Field Label="准备上课提醒文字">
                         <TextBox Text="{Binding Settings.ClassOnPreparingText}"
-                                 Watermark="（禁用）" />
+                                 PlaceholderText="（禁用）" />
                     </controls1:Field>
 
                 </StackPanel>
@@ -115,7 +113,7 @@
                     <!-- 下课提醒文字 -->
                     <controls1:Field Label="下课提醒文字">
                         <TextBox Text="{Binding Settings.ClassOffOverlayText}"
-                                 Watermark="（禁用）" />
+                                 PlaceholderText="（禁用）" />
                     </controls1:Field>
                 </StackPanel>
             </TabItem>

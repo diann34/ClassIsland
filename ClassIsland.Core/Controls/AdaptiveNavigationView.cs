@@ -6,14 +6,13 @@ using Avalonia.Layout;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using ClassIsland.Core.Abstractions.Services;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls;
 
 /// <summary>
 /// A navigation view whose menu moves between a side rail and a bottom bar.
 /// </summary>
-public class AdaptiveNavigationView : FANavigationView
+public class AdaptiveNavigationView : NavigationView
 {
     /// <summary>
     /// Identifies <see cref="IsNarrow"/>.
@@ -30,8 +29,8 @@ public class AdaptiveNavigationView : FANavigationView
 
     private Border? _activeIndicator;
     private Border? _navigationRail;
-    private FAItemsRepeater? _menuItemsHost;
-    private FANavigationViewItem? _selectedContainer;
+    private ItemsControl? _menuItemsHost;
+    private NavigationViewItem? _selectedContainer;
     private Point? _lastIndicatorPosition;
     private Size _lastRailSize;
     private Orientation? _lastOrientation;
@@ -49,7 +48,7 @@ public class AdaptiveNavigationView : FANavigationView
         base.OnApplyTemplate(e);
         _activeIndicator = e.NameScope.Find<Border>("ActiveSelectionIndicator");
         _navigationRail = e.NameScope.Find<Border>("NavigationRail");
-        _menuItemsHost = e.NameScope.Find<FAItemsRepeater>("MenuItemsHost");
+        _menuItemsHost = e.NameScope.Find<ItemsControl>("MenuItemsHost");
         _selectedContainer = null;
         _lastIndicatorPosition = null;
         _lastOrientation = null;
@@ -57,20 +56,21 @@ public class AdaptiveNavigationView : FANavigationView
             _activeIndicator.IsVisible = false;
     }
 
-    private void OnSelectionChanged(object? sender, FANavigationViewSelectionChangedEventArgs e)
+    private void OnSelectionChanged(object? sender, NavigationViewSelectionChangedEventArgs e)
     {
-        _selectedContainer = e.SelectedItemContainer as FANavigationViewItem;
+        _selectedContainer = e.SelectedItemContainer as NavigationViewItem;
         Dispatcher.UIThread.Post(UpdateSelectionIndicator, DispatcherPriority.Loaded);
     }
 
     private void UpdateSelectionIndicator()
     {
-        if (_menuItemsHost?.Layout is not FAStackLayout layout)
-            return;
+        var orientation = _menuItemsHost?.Tag is Orientation o
+            ? o
+            : (_menuItemsHost?.Tag?.ToString() == "Vertical" ? Orientation.Vertical : Orientation.Horizontal);
 
-        SetAndRaise(IsNarrowProperty, ref _isNarrow, layout.Orientation == Orientation.Horizontal);
+        SetAndRaise(IsNarrowProperty, ref _isNarrow, orientation == Orientation.Horizontal);
 
-        if (_activeIndicator == null || _navigationRail == null)
+        if (_activeIndicator == null || _navigationRail == null || _menuItemsHost == null)
             return;
 
         if (SelectedItem == null)
@@ -80,9 +80,9 @@ public class AdaptiveNavigationView : FANavigationView
             return;
         }
 
-        var selected = SelectedItem as FANavigationViewItem ??
+        var selected = SelectedItem as NavigationViewItem ??
             _menuItemsHost.GetVisualDescendants()
-                .OfType<FANavigationViewItem>()
+                .OfType<NavigationViewItem>()
                 .FirstOrDefault(item => item.IsSelected) ?? _selectedContainer;
         if (selected == null || _navigationRail.Bounds.Width <= 0 || _navigationRail.Bounds.Height <= 0)
             return;
@@ -92,7 +92,6 @@ public class AdaptiveNavigationView : FANavigationView
             return;
 
         var itemPosition = transform.Value.Transform(default);
-        var orientation = layout.Orientation;
         var position = orientation == Orientation.Vertical
             ? new Point(4, itemPosition.Y + (selected.Bounds.Height - 16) / 2)
             : new Point(itemPosition.X + (selected.Bounds.Width - 16) / 2,

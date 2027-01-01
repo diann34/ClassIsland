@@ -2,7 +2,6 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
         xmlns:views="clr-namespace:ClassIsland.Views;assembly=ClassIsland"
         xmlns:classIsland="clr-namespace:Sentry.Protocol;assembly=Sentry"
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
@@ -12,7 +11,7 @@
         Title="ClassIsland 正在启动…"
         WindowStartupLocation="CenterScreen"
         Topmost="True"
-        SystemDecorations="None"
+        WindowDecorations="None"
         Height="100"
         Width="400"
         Background="Transparent"
@@ -70,9 +69,8 @@
                         <TranslateTransform />
                     </TransformGroup>
                 </StackPanel.RenderTransform>
-                <controls:FAProgressRing Width="24"
-                             Height="24" 
-                             IsIndeterminate="True"
+                <ci:ExpressiveLoadingIndicator Width="24"
+                             Height="24"
                              VerticalAlignment="Center"
                              Margin="0 0 4 0"/>
                 <TextBlock Text="{Binding SplashService.SplashStatus, Mode=OneWay}" 

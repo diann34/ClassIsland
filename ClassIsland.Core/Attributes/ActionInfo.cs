@@ -1,5 +1,5 @@
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Attributes;
 
@@ -27,7 +27,7 @@ public class ActionInfo(string id, string name, string? iconExpression = null, b
     /// <summary>
     /// 行动提供方图标。
     /// </summary>
-    public FAIconSource? IconSource { get; } = string.IsNullOrEmpty(iconExpression)
+    public IconSource? IconSource { get; } = string.IsNullOrEmpty(iconExpression)
         ? null
         : IconExpressionHelper.TryParseOrNull(iconExpression);
 

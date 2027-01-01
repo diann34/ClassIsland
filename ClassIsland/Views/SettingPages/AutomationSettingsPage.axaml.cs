@@ -19,7 +19,6 @@ using ClassIsland.Shared.Helpers;
 using ClassIsland.Shared.Models.Automation;
 using ClassIsland.ViewModels.SettingsPages;
 using CommunityToolkit.Mvvm.Input;
-using FluentAvalonia.UI.Controls;
 using Workflow = ClassIsland.Core.Models.Automation.Workflow;
 namespace ClassIsland.Views.SettingPages;
 
@@ -93,10 +92,10 @@ public partial class AutomationSettingsPage : SettingsPageBase
         {
             Text = ""
         };
-        var dialogResult = await new FAContentDialog
+        var dialogResult = await new ContentDialog
         {
             Title = "新建自动化配置方案",
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             PrimaryButtonText = "创建",
             SecondaryButtonText = "取消",
             Content = new Field
@@ -110,7 +109,7 @@ public partial class AutomationSettingsPage : SettingsPageBase
         var createProfileName = textBox.Text;
         var path = Path.Combine(AutomationService.AutomationConfigsFolderPath,
             createProfileName + ".json");
-        if (dialogResult != FAContentDialogResult.Primary || File.Exists(path)) return;
+        if (dialogResult != ContentDialogResult.Primary || File.Exists(path)) return;
         ConfigureFileHelper.SaveConfig(path, new ObservableCollection<Workflow>());
         ViewModel.AutomationService.RefreshConfigs();
         ViewModel.SettingsService.Settings.CurrentAutomationConfig = createProfileName;

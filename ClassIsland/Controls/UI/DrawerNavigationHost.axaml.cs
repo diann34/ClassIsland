@@ -12,7 +12,6 @@ using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Assists;
 using ClassIsland.Core.Controls;
 using ClassIsland.Core.Models.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Controls.UI;
 

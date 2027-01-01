@@ -1,0 +1,87 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ci="http://classisland.tech/schemas/xaml/core">
+    <Styles.Resources>
+        <ControlTheme x:Key="{x:Type ci:TeachingTip}" TargetType="ci:TeachingTip">
+            <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorTertiaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceStrokeColorFlyoutBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel>
+                        <Border Name="Container"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                MinWidth="{DynamicResource TeachingTipMinWidth}"
+                                MaxWidth="{DynamicResource TeachingTipMaxWidth}"
+                                MinHeight="{DynamicResource TeachingTipMinHeight}"
+                                MaxHeight="{DynamicResource TeachingTipMaxHeight}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                BoxShadow="0 8 24 0 #33000000"
+                                ClipToBounds="True">
+                            <Grid RowDefinitions="Auto,*,Auto">
+                                <Border Name="HeroContentBorder"
+                                        Grid.Row="0"
+                                        Child="{TemplateBinding HeroContent}" />
+                                <Grid Grid.Row="1" Margin="16,14,16,12" ColumnDefinitions="Auto,*,Auto">
+                                    <ContentPresenter Name="IconPresenter"
+                                                      Grid.Column="0"
+                                                      Margin="0,0,12,0"
+                                                      VerticalAlignment="Top"
+                                                      Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.IconElement}" />
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock Name="TitleTextBlock"
+                                                   Text="{TemplateBinding Title}"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap"
+                                                   IsVisible="False" />
+                                        <TextBlock Name="SubtitleTextBlock"
+                                                   Text="{TemplateBinding Subtitle}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                   TextWrapping="Wrap"
+                                                   IsVisible="False" />
+                                        <ContentPresenter Name="MainContentPresenter"
+                                                          Content="{TemplateBinding Content}"
+                                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                    </StackPanel>
+                                    <Button Name="AlternateCloseButton"
+                                            Grid.Column="2"
+                                            Margin="8,-6,-8,0"
+                                            Theme="{StaticResource AlternateCloseButtonStyle}"
+                                            Content="{ci:FluentIcon {x:Static ci:FluentIcons.DismissRegular}}"
+                                            IsVisible="False" />
+                                </Grid>
+                                <Grid Grid.Row="2" Margin="16,0,16,14" ColumnDefinitions="*,*">
+                                    <Button Name="ActionButton"
+                                            Grid.Column="0"
+                                            Margin="0,0,4,0"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            Theme="{TemplateBinding ActionButtonStyle}"
+                                            Content="{TemplateBinding ActionButtonContent}"
+                                            Command="{TemplateBinding ActionButtonCommand}"
+                                            CommandParameter="{TemplateBinding ActionButtonCommandParameter}"
+                                            IsVisible="False" />
+                                    <Button Name="CloseButton"
+                                            Grid.Column="1"
+                                            Margin="4,0,0,0"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            Theme="{TemplateBinding CloseButtonStyle}"
+                                            Content="{TemplateBinding CloseButtonContent}"
+                                            Command="{TemplateBinding CloseButtonCommand}"
+                                            CommandParameter="{TemplateBinding CloseButtonCommandParameter}"
+                                            IsVisible="False" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </Styles.Resources>
+</Styles>

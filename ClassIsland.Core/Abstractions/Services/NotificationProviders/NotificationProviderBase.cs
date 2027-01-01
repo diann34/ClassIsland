@@ -3,12 +3,12 @@ using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Attributes;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Models.Notification;
 using ClassIsland.Core.Services.Registry;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Interfaces;
 using Microsoft.Extensions.Hosting;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Abstractions.Services.NotificationProviders;
 
@@ -85,7 +85,7 @@ public abstract class NotificationProviderBase : INotificationProvider, INotific
         Name = info.Name;
         Description = info.Description;
         ProviderGuid = info.Guid;
-        var iconElement = new FAIconSourceElement
+        var iconElement = new IconSourceElement
         {
             IconSource = info.IconSource,
             Width = 24,

@@ -664,7 +664,7 @@ public class MainWindowLine : ContentControl, INotificationConsumer
         _notificationExitAnimation = null;
         Logger.LogTrace("已应用控件模板");
         _notificationWrapper = e.NameScope.Find<Control>("PART_NotificationWrapper");
-        if (this.GetTemplateChildren().OfType<Grid>().FirstOrDefault(x => x.Name == "PART_GridWrapper") is { } wrapper)
+        if (this.GetTemplateDescendants().OfType<Grid>().FirstOrDefault(x => x.Name == "PART_GridWrapper") is { } wrapper)
         {
             if (GridWrapper is not null)
             {

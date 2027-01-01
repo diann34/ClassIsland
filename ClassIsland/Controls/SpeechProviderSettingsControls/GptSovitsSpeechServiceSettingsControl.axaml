@@ -6,7 +6,6 @@
              xmlns:local="clr-namespace:ClassIsland.Controls.SpeechProviderSettingsControls"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <ci:SpeechProviderControlBase.Resources>
@@ -92,7 +91,7 @@
     <StackPanel DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:GptSovitsSpeechServiceSettingsControl}}" 
                 Spacing="1">
 
-        <controls:FASettingsExpanderItem>
+        <ci:SettingsExpanderItem>
             <WrapPanel>
                 <Button HorizontalAlignment="Left"
                         Margin="0 0 2 0"
@@ -104,84 +103,79 @@
                         Content="保存预设">
                 </Button>
             </WrapPanel>
-        </controls:FASettingsExpanderItem>
+        </ci:SettingsExpanderItem>
 
         <!-- 服务器 IP -->
-        <controls:FASettingsExpanderItem Content="服务器 IP">
-            <controls:FASettingsExpanderItem.Footer>
+        <ci:SettingsExpanderItem Content="服务器 IP">
+            <ci:SettingsExpanderItem.Footer>
                 <TextBox Width="150" 
                          Text="{Binding SettingsService.Settings.GptSoVitsSpeechSettings.GptSoVitsServerIp, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-            </controls:FASettingsExpanderItem.Footer>
-        </controls:FASettingsExpanderItem>
+            </ci:SettingsExpanderItem.Footer>
+        </ci:SettingsExpanderItem>
 
         <!-- 服务器端口 -->
-        <controls:FASettingsExpanderItem Content="服务器端口">
-            <controls:FASettingsExpanderItem.Footer >
+        <ci:SettingsExpanderItem Content="服务器端口">
+            <ci:SettingsExpanderItem.Footer >
                 <TextBox Width="150"
                          Text="{Binding SettingsService.Settings.GptSoVitsSpeechSettings.GptSoVitsPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-            </controls:FASettingsExpanderItem.Footer>
-        </controls:FASettingsExpanderItem>
+            </ci:SettingsExpanderItem.Footer>
+        </ci:SettingsExpanderItem>
 
         <!-- 语音名称 -->
-        <controls:FASettingsExpanderItem Content="语音名称" Description="用于在本地区分不同语音的音频缓存。">
-            <controls:FASettingsExpanderItem.Footer >
+        <ci:SettingsExpanderItem Content="语音名称" Description="用于在本地区分不同语音的音频缓存。">
+            <ci:SettingsExpanderItem.Footer >
                 <TextBox Width="150"
                          Text="{Binding SettingsService.Settings.GptSoVitsSpeechSettings.GptSoVitsVoiceName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-            </controls:FASettingsExpanderItem.Footer>
-        </controls:FASettingsExpanderItem>
+            </ci:SettingsExpanderItem.Footer>
+        </ci:SettingsExpanderItem>
 
         <!-- 文本语言 -->
-        <controls:FASettingsExpanderItem Content="文本语言"> 
-            <controls:FASettingsExpanderItem.Footer>
+        <ci:SettingsExpanderItem Content="文本语言">
+            <ci:SettingsExpanderItem.Footer>
                 <TextBox Width="150"
                          Text="{Binding SettingsService.Settings.GptSoVitsSpeechSettings.GptSoVitsTextLang, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-            </controls:FASettingsExpanderItem.Footer>
-        </controls:FASettingsExpanderItem>
+            </ci:SettingsExpanderItem.Footer>
+        </ci:SettingsExpanderItem>
 
         <!-- 参考音频路径 -->
-        <controls:FASettingsExpanderItem Description="服务器上相对服务器工作路径的参考音频路径。">
+        <ci:SettingsExpanderItem Description="服务器上相对服务器工作路径的参考音频路径。">
             <ci:Field Label="参考音频路径">
                 <TextBox Text="{Binding SettingsService.Settings.GptSoVitsSpeechSettings.GptSoVitsRefAudioPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
             </ci:Field>
-        </controls:FASettingsExpanderItem>
+        </ci:SettingsExpanderItem>
 
         <!-- 参考音频语言 -->
-        <controls:FASettingsExpanderItem>
+        <ci:SettingsExpanderItem>
             <ci:Field Label="参考音频语言">
                 <TextBox Text="{Binding SettingsService.Settings.GptSoVitsSpeechSettings.GptSoVitsPromptLang, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
             </ci:Field>
-        </controls:FASettingsExpanderItem>
+        </ci:SettingsExpanderItem>
 
         <!-- 参考音频文本 -->
-        <controls:FASettingsExpanderItem>
+        <ci:SettingsExpanderItem>
             <ci:Field Label="参考音频文本">
                 <TextBox TextWrapping="Wrap"
                          Text="{Binding SettingsService.Settings.GptSoVitsSpeechSettings.GptSoVitsPromptText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
             </ci:Field>
-        </controls:FASettingsExpanderItem>
+        </ci:SettingsExpanderItem>
 
-        <controls:FASettingsExpander Header="高级选项"
+        <ci:SettingsExpander Header="高级选项"
                                    Description="如果您不清楚这些设置的作用，请不要修改这些设置。"
                                    Classes="no-radius">
-            <controls:FASettingsExpander.Styles>
-                <Style Selector="controls|FASettingsExpander /template/ Expander#Expander">
-                    <Setter Property="Padding" Value="-1"/>
-                </Style>
-            </controls:FASettingsExpander.Styles>
-            <controls:FASettingsExpanderItem Content="文本分割方法"> 
+            <ci:SettingsExpanderItem Content="文本分割方法">
                 <!-- 文本分割方法 -->
-                <controls:FASettingsExpanderItem.Footer >
+                <ci:SettingsExpanderItem.Footer >
                     <TextBox Width="150"
                              Text="{Binding SettingsService.Settings.GptSoVitsSpeechSettings.GptSoVitsTextSplitMethod, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                </controls:FASettingsExpanderItem.Footer>
-            </controls:FASettingsExpanderItem>
-            <controls:FASettingsExpanderItem Classes="no-radius" Content="并发数">
-                <controls:FASettingsExpanderItem.Footer>
+                </ci:SettingsExpanderItem.Footer>
+            </ci:SettingsExpanderItem>
+            <ci:SettingsExpanderItem Classes="no-radius" Content="并发数">
+                <ci:SettingsExpanderItem.Footer>
                     <TextBox Width="150"
                              Text="{Binding SettingsService.Settings.GptSoVitsSpeechSettings.GptSoVitsBatchSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                </controls:FASettingsExpanderItem.Footer>
-            </controls:FASettingsExpanderItem>
-        </controls:FASettingsExpander>
+                </ci:SettingsExpanderItem.Footer>
+            </ci:SettingsExpanderItem>
+        </ci:SettingsExpander>
     </StackPanel>
     <!--State:G6MAAJzJ4+5T0YTJW4I5XDeVesEtfWC7sW8kSuamXGagGQfs3WNggQ04xwmOxjhgZ+Hpkt/U6PcNtL+7eR1Ax+dDz0Kg9H+YfTFe+eIEaINW1LeeAx0NyfIBagOQZS/sAdCI/D//wikKxZ2cUGOoJtR8FpL0b8wxvCRLcbZAtBPikQ==-->
 </ci:SpeechProviderControlBase>

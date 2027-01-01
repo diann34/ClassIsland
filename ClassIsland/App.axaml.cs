@@ -66,8 +66,6 @@ using ClassIsland.Platforms.Abstraction.Models;
 using ClassIsland.Services.UI;
 using ClassIsland.Shared.Protobuf.AuditEvent;
 using ClassIsland.Shared.Protobuf.Enum;
-using FluentAvalonia.UI.Controls;
-using FluentAvalonia.UI.Windowing;
 using HotAvalonia;
 using Empty = Google.Protobuf.WellKnownTypes.Empty;
 
@@ -272,14 +270,14 @@ public partial class App : AppBase, IAppHost
         IconExpressionHelper.RegisterHandler("fluent", args => new FluentIconSource(args[0]));
         IconExpressionHelper.RegisterHandler("lucide", args => new LucideIconSource(args[0]));
         IconExpressionHelper.RegisterHandler("sfsymbols", args => new SFSymbolsIconSource(args[0]));
-        IconExpressionHelper.RegisterHandler("bitmap", args => new FABitmapIconSource
+        IconExpressionHelper.RegisterHandler("bitmap", args => new BitmapIconSource
         {
             UriSource = new Uri(args[0]),
             ShowAsMonochrome = args.Length >= 2  && bool.TryParse(args[2], out var r1) && r1
         });
         IconExpressionHelper.RegisterHandler("sticker", args => 
             IAppHost.TryGetService<IManagementService>()?.Policy.DisableEasterEggs == true
-            ? args.Length >= 2 ? IconExpressionHelper.TryParseOrNull(args[1]) : new FAFontIconSource()
+            ? args.Length >= 2 ? IconExpressionHelper.TryParseOrNull(args[1]) : new FontIconSource()
             : new AdvancedImageIconSource()
             {
                 Uri = Uri.TryCreate(args[0], UriKind.Absolute, out var uri) ? uri.ToString() : $"avares://ClassIsland/Assets/HoYoStickers/{args[0]}.png"
@@ -509,21 +507,6 @@ public partial class App : AppBase, IAppHost
                                               || AvaloniaUnsafeAccessorHelpers.GetActiveWin32CompositionMode() 
                                                     != Win32CompositionMode.WinUIComposition;
         }
-
-        if (IThemeService.UseNativeTitlebar)
-        {
-            var property = Window.ExtendClientAreaToDecorationsHintProperty;
-            var propertyType = typeof(AvaloniaProperty);
-            var metadataField = propertyType
-                .GetFields(BindingFlags.NonPublic | BindingFlags.Instance)
-                .First(x => x.Name == "_metadata");
-            var metadata = metadataField.GetValue(property) as Dictionary<Type, AvaloniaPropertyMetadata>;
-            var appWindowType = typeof(FAAppWindow);
-            if (metadata?.ContainsKey(appWindowType) ?? false)
-            {
-                metadata[appWindowType] = new StyledPropertyMetadata<bool>(false);
-            }
-        }
     }
 
     private async void DesktopLifetimeOnStartup(object? sender, ControlledApplicationLifetimeStartupEventArgs e)
@@ -596,7 +579,7 @@ public partial class App : AppBase, IAppHost
         
 #if RELEASE
         // TODO: 退出 DP 后记得删
-        await new FATaskDialog()
+        await new TaskDialog()
         {
             Title = "ClassIsland",
             Header = "欢迎使用 2.2-Misha Developer Preview",
@@ -607,7 +590,7 @@ public partial class App : AppBase, IAppHost
             },
             XamlRoot = GetRootWindow(),
             Buttons = [
-                new FATaskDialogButton("确定", true)
+                new TaskDialogButton("确定", true)
                 {
                     IsDefault = true
                 }
@@ -655,15 +638,15 @@ public partial class App : AppBase, IAppHost
         if (startupCount >= 5 && ApplicationCommand is { Recovery: false, Quiet: false })
         {
             Logger?.LogDebug("应用多次启动失败。startupCount={startupCount}",startupCount);
-            var dialog = new FATaskDialog()
+            var dialog = new TaskDialog()
             {
                 Title = "进入恢复模式",
                 Content = "ClassIsland 多次启动失败，您需要进入恢复模式以尝试修复 ClassIsland 吗？",
                 XamlRoot = GetRootWindow(),
                 Buttons =
                 [
-                    new FATaskDialogButton("取消", false),
-                    new FATaskDialogButton("进入恢复模式", true)
+                    new TaskDialogButton("取消", false),
+                    new TaskDialogButton("进入恢复模式", true)
                     {
                         IsDefault = true
                     }
@@ -883,7 +866,7 @@ public partial class App : AppBase, IAppHost
 
             if (System.OperatingSystem.IsLinux() && GlobalStorageService.GetValue("IgnoreQtScaling") != "1")
             {
-                var dialog = new FATaskDialog()
+                var dialog = new TaskDialog()
                 {
                     Title = "ClassIsland",
                     Header = "当前界面缩放是否正常？",
@@ -891,8 +874,8 @@ public partial class App : AppBase, IAppHost
                     XamlRoot = GetRootWindow(),
                     Buttons =
                     [
-                        new FATaskDialogButton("正常", false),
-                        new FATaskDialogButton("不正常", true)
+                        new TaskDialogButton("正常", false),
+                        new TaskDialogButton("不正常", true)
                     ],
                 };
                 var r = await dialog.ShowAsync();
@@ -1163,7 +1146,7 @@ public partial class App : AppBase, IAppHost
 
     private async Task ProcessInstanceExisted()
     {
-        var dialog = new FATaskDialog()
+        var dialog = new TaskDialog()
         {
             Title = "ClassIsland 已在运行",
             Content = "ClassIsland 已经启动，请通过任务栏托盘图标进行设置等操作。" +Environment.NewLine+Environment.NewLine+
@@ -1171,11 +1154,11 @@ public partial class App : AppBase, IAppHost
             XamlRoot = GetRootWindow(),
             Buttons =
             [
-                new FATaskDialogButton("取消", false)
+                new TaskDialogButton("取消", false)
             ],
             Commands =
             [
-                new FATaskDialogCommand()
+                new TaskDialogCommand()
                 {
                     DialogResult = true,
                     ClosesOnInvoked = true,

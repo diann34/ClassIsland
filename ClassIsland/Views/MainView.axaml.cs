@@ -15,7 +15,6 @@ using ClassIsland.Shared.Models.Profile;
 using ClassIsland.ViewModels;
 using ClassIsland.Views.MainViewPages;
 using ClassIsland.Views.MainViewParts;
-using FluentAvalonia.UI.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -27,8 +26,8 @@ public partial class MainView : ViewBase
     public ClassChangingWindow? ClassChangingWindow { get; set; }
 
     private readonly Dictionary<string, MainViewPageBase> _pages = [];
-    private FANavigationViewItem? _currentNavigationItem;
-    private FANavigationViewItem? _pendingNavigationItem;
+    private NavigationViewItem? _currentNavigationItem;
+    private NavigationViewItem? _pendingNavigationItem;
     private bool _isNavigating;
     private bool _isSynchronizingSelection;
     private Window? _scheduleWeekHost;
@@ -45,7 +44,7 @@ public partial class MainView : ViewBase
                 fluentIcon.FontSize = 22;
             }
 
-            MainNavigation.MenuItems.Add(new FANavigationViewItem
+            MainNavigation.MenuItems.Add(new NavigationViewItem
             {
                 Content = info.Name,
                 IconSource = icon,
@@ -68,7 +67,7 @@ public partial class MainView : ViewBase
 
         if (MainPageHost.CurrentPage == null)
         {
-            _pendingNavigationItem ??= MainNavigation.MenuItems.OfType<FANavigationViewItem>().FirstOrDefault();
+            _pendingNavigationItem ??= MainNavigation.MenuItems.OfType<NavigationViewItem>().FirstOrDefault();
         }
         else
         {
@@ -91,9 +90,9 @@ public partial class MainView : ViewBase
         base.OnDetachedFromVisualTree(e);
     }
 
-    private async void MainNavigation_OnSelectionChanged(object? sender, FANavigationViewSelectionChangedEventArgs e)
+    private async void MainNavigation_OnSelectionChanged(object? sender, NavigationViewSelectionChangedEventArgs e)
     {
-        if (_isSynchronizingSelection || e.SelectedItem is not FANavigationViewItem item)
+        if (_isSynchronizingSelection || e.SelectedItem is not NavigationViewItem item)
         {
             return;
         }

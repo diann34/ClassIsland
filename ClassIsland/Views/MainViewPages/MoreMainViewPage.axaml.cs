@@ -59,7 +59,7 @@ public partial class MoreMainViewPage : MainViewPageBase
         Owner.OpenClassSwapWindow();
     }
 
-    private void FASettingsExpanderDevPortal_OnClick(object? sender, RoutedEventArgs e)
+    private void SettingsExpanderDevPortal_OnClick(object? sender, RoutedEventArgs e)
     {
         new DevPortalWindow().Show();
     }

@@ -5,7 +5,6 @@
                                 xmlns:ci="http://classisland.tech/schemas/xaml/core"
                                 xmlns:local="using:ClassIsland.Controls.AttachedSettingsControls"
                                 xmlns:attachedSettings="using:ClassIsland.Models.AttachedSettings"
-                                xmlns:fa="using:FluentAvalonia.UI.Controls"
                                 x:DataType="local:RealtimeNotificationAttachedSettingsControl"
                                 x:CompileBindings="True">
     <UserControl.Styles>
@@ -22,8 +21,7 @@
                     <CheckBox Content="启用即将上课实时通知"
                               IsChecked="{Binding IsUpcomingClassRealtimeNotificationEnabled, Mode=TwoWay}" />
                     <ci:Field Label="提前提醒时长" Suffix="分钟">
-                        <fa:FANumberBox Minimum="0" Maximum="1440" SmallChange="1" LargeChange="10"
-                                         SpinButtonPlacementMode="Compact"
+                        <NumericUpDown Minimum="0" Maximum="1440" Increment="1"
                                          Value="{Binding UpcomingClassRealtimeNotificationLeadMinutes, Mode=TwoWay, Converter={x:Static ci:NotNaNConverter.Instance}}" />
                     </ci:Field>
                     <ci:Field Label="显示的内容">

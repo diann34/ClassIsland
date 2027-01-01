@@ -18,6 +18,7 @@ using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Models;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Enums.Tutorial;
 using ClassIsland.Core.Extensions.UI;
 using ClassIsland.Core.Helpers.UI;
@@ -29,7 +30,6 @@ using ClassIsland.Shared.Helpers;
 using ClassIsland.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FluentAvalonia.UI.Controls;
 using Microsoft.Extensions.Logging;
 using MoonSharp.Interpreter;
 using ReactiveUI;
@@ -64,7 +64,7 @@ public partial class TutorialService : ObservableObject, ITutorialService
 
     private List<Control> AttachedAdorners { get; } = [];
     
-    private FATeachingTip? CurrentTeachingTip { get; set; }
+    private TeachingTip? CurrentTeachingTip { get; set; }
 
     private bool WasCurrentTeachingTipOpenBeforeHostChange { get; set; }
 
@@ -466,7 +466,7 @@ public partial class TutorialService : ObservableObject, ITutorialService
         {
             RenderOptions.SetBitmapInterpolationMode(heroContent, BitmapInterpolationMode.HighQuality);
         }
-        var teachingTip = CurrentTeachingTip = new FATeachingTip()
+        var teachingTip = CurrentTeachingTip = new TeachingTip()
         {
             HeroContent = heroContent,
             IconSource = sentence.IconSource,
@@ -581,7 +581,7 @@ public partial class TutorialService : ObservableObject, ITutorialService
         PostSentenceWorks(1);
     }
 
-    private void TeachingTipOnClosed(FATeachingTip sender, FATeachingTipClosedEventArgs args)
+    private void TeachingTipOnClosed(TeachingTip sender, TeachingTipClosedEventArgs args)
     {
         PostSentenceWorks(1);
     }

@@ -24,7 +24,6 @@ using ClassIsland.Platforms.Abstraction.Services;
 using ClassIsland.Services;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels.SettingsPages;
-using FluentAvalonia.UI.Controls;
 using Path = System.IO.Path;
 
 namespace ClassIsland.Views.SettingPages;
@@ -108,7 +107,7 @@ public partial class DebugPage : SettingsPageBase
     private async void MenuItemOverwriteSettingsVersion_OnClick(object sender, RoutedEventArgs e)
     {
         var textBox = new TextBox();
-        var result = await new FAContentDialog()
+        var result = await new ContentDialog()
         {
             Title = "修改设置版本",
             Content = new StackPanel() {
@@ -123,9 +122,9 @@ public partial class DebugPage : SettingsPageBase
             },
             PrimaryButtonText = "确定",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto();
-        if (result != FAContentDialogResult.Primary)
+        if (result != ContentDialogResult.Primary)
         {
             return;
         }
@@ -167,14 +166,14 @@ public partial class DebugPage : SettingsPageBase
     private async void MenuItemOpenMdDocs_OnClick(object sender, RoutedEventArgs e)
     {
         var textBox = new TextBox();
-        var result = await new FAContentDialog()
+        var result = await new ContentDialog()
         {
             Title = "文档 Uri",
             Content = textBox,
             PrimaryButtonText = "确定",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto();
-        if (result != FAContentDialogResult.Primary)
+        if (result != ContentDialogResult.Primary)
         {
             return;
         }

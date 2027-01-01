@@ -41,7 +41,7 @@
 
   <ItemGroup>
     <PackageReference Include="AsyncImageLoader.Avalonia" Version="3.8.0" />
-    <PackageReference Include="CompositionMaterial.Avalonia" Version="1.1.2" />
+    <PackageReference Include="CompositionMaterial.Avalonia" Version="1.1.3" />
     <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="$(AvaloniaVersion)" />
     <PackageReference Condition="'$(Configuration)'=='Debug' Or '$(Configuration)'=='Debug_MSIX'" Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.1" />
     <PackageReference Include="ClassIsland.Markdown.Avalonia" Version="12.0.0" />
@@ -67,9 +67,11 @@
     <PackageReference Include="SoundFlow" Version="1.2.1.*" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Win32" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" Version="$(AvaloniaVersion)" />
-    <PackageReference Include="FluentAvaloniaUI" Version="3.0.0" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent2" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Labs.CommandManager" Version="12.0.2" />
   </ItemGroup>
 

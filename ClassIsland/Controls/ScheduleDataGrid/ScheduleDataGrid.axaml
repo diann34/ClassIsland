@@ -4,8 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:scheduleDataGrid="clr-namespace:ClassIsland.Controls.ScheduleDataGrid;assembly=ClassIsland"
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
-        xmlns:profile="clr-namespace:ClassIsland.Shared.Models.Profile;assembly=ClassIsland.Shared"
-        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia">
+        xmlns:profile="clr-namespace:ClassIsland.Shared.Models.Profile;assembly=ClassIsland.Shared">
     <Style Selector="scheduleDataGrid|ScheduleDataGrid">
         <Setter Property="Template">
             <ControlTemplate>
@@ -197,7 +196,7 @@
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
-                    <controls:FAProgressRing Grid.Row="1" Width="48" Height="48"
+                    <ci:ExpressiveLoadingIndicator Grid.Row="1" Width="48" Height="48"
                                            IsVisible="{TemplateBinding IsLoading}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     <ci:Empty Grid.Row="1" Text="这里还没有课表，不妨先点击上方的【新课表】按钮创建课表吧"

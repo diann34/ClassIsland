@@ -1,6 +1,6 @@
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Enums.MainView;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Attributes;
 
@@ -28,7 +28,7 @@ public sealed class MainViewPageInfo(string id, string name, string iconExpressi
     public MainViewPageCategory Category { get; } = category;
 
     /// <summary>导航项使用的图标源。</summary>
-    public FAIconSource? IconSource => IconExpressionHelper.TryParseOrNull(iconExpression);
+    public IconSource? IconSource => IconExpressionHelper.TryParseOrNull(iconExpression);
 
     /// <summary>内容区标题是否使用全宽布局。</summary>
     public bool UseFullWidth { get; internal set; }

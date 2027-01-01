@@ -1,9 +1,8 @@
 using Avalonia.Controls;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls;
 
-public class SFSymbolsIcon : FAFontIcon
+public class SFSymbolsIcon : FontIcon
 {
     public SFSymbolsIcon()
     {

@@ -11,7 +11,7 @@
         Background="Transparent"
         Closing="TopmostEffectWindow_OnClosing"
         CanResize="False"
-        SystemDecorations="None"
+        WindowDecorations="None"
         Name="Root"
         Loaded="Control_OnLoaded">
     <Window.CacheMode>

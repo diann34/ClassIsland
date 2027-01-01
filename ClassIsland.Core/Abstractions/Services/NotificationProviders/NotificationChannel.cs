@@ -4,8 +4,8 @@ using ClassIsland.Core.Services.Registry;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Interfaces;
 using ClassIsland.Core.Abstractions.Controls;
+using ClassIsland.Core.Controls;
 using Avalonia.Controls.Documents;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Abstractions.Services.NotificationProviders;
 
@@ -62,7 +62,7 @@ public class NotificationChannel : INotificationSender, INotificationProvider
         var info = ChannelInfo;
         Name = info.Name;
         Description = info.Description;
-        var iconElement = new FAIconSourceElement
+        var iconElement = new IconSourceElement
         {
             IconSource = info.IconSource,
             Width = 24,

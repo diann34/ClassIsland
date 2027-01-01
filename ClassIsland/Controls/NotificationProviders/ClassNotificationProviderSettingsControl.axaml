@@ -12,7 +12,6 @@
              xmlns:controls1="clr-namespace:ClassIsland.Core.Controls;assembly=ClassIsland.Core"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:notificationProviderSettings="clr-namespace:ClassIsland.Models.NotificationProviderSettings"
-             xmlns:controls2="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
@@ -23,145 +22,143 @@
             <StackPanel Classes="settings-container animated-intro"
                         Margin="0">
                 <!-- 附加设置覆盖提示 -->
-                <controls2:FAInfoBar Message="此处的设置可以在档案设置中被附加设置覆盖。"
+                <ci:InfoBar Message="此处的设置可以在档案设置中被附加设置覆盖。"
                                    IsOpen="True" IsClosable="False">
-                    <controls2:FAInfoBar.ActionButton>
+                    <ci:InfoBar.ActionButton>
                         <Button Click="ButtonShowAttachedSettingsInfo_OnClick"
                                 Content="查看…"/>
-                    </controls2:FAInfoBar.ActionButton>
-                </controls2:FAInfoBar>
+                    </ci:InfoBar.ActionButton>
+                </ci:InfoBar>
                 
                 <!-- 在课前准备时发出提醒 -->
-                <controls2:FASettingsExpander IconSource="{ci:FluentIconSource &#xe21b;}"
+                <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xe21b;}"
                                             Header="在课前准备时发出提醒"
                                             Description="在上课前一段时间发出醒目提醒，提示做好上课准备。"
                                             IsExpanded="{Binding Settings.IsClassOnPreparingNotificationEnabled, Mode=OneWay}">
-                    <controls2:FASettingsExpander.Footer>
+                    <ci:SettingsExpander.Footer>
                         <ToggleSwitch IsChecked="{Binding Settings.IsClassOnPreparingNotificationEnabled, Mode=TwoWay}"/>
-                    </controls2:FASettingsExpander.Footer>
+                    </ci:SettingsExpander.Footer>
                     <!-- 启用语音 -->
-                    <controls2:FASettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <CheckBox Content="启用语音" 
                                   IsChecked="{Binding Settings.IsSpeechEnabledOnClassPreparing}"/>
-                    </controls2:FASettingsExpanderItem>
+                    </ci:SettingsExpanderItem>
                     <!-- 室内课程课前提醒时间 -->
-                    <controls2:FASettingsExpanderItem IconSource="{ci:FluentIconSource &#xe02b;}"
+                    <ci:SettingsExpanderItem IconSource="{ci:FluentIconSource &#xe02b;}"
                                                     Content="室内课程课前提醒时间"
                                                     Description="在室内课程的上课前指定时间进行上课提醒。">
-                        <controls2:FASettingsExpanderItem.Footer>
+                        <ci:SettingsExpanderItem.Footer>
                             <controls1:Field Suffix="秒">
-                                <controls2:FANumberBox Maximum="3600" Minimum="0"
+                                <NumericUpDown Maximum="3600" Minimum="0"
                                                      Value="{Binding Settings.InDoorClassPreparingDeltaTime, Converter={x:Static ci:NotNaNConverter.Instance}}"
-                                                     Width="150" 
-                                                     SpinButtonPlacementMode="Inline"/>
+                                                     Width="150"/>
                             </controls1:Field>
-                        </controls2:FASettingsExpanderItem.Footer>
-                    </controls2:FASettingsExpanderItem>
+                        </ci:SettingsExpanderItem.Footer>
+                    </ci:SettingsExpanderItem>
                     <!-- 室外课程课前提醒时间 -->
-                    <controls2:FASettingsExpanderItem IconSource="{ci:FluentIconSource &#xe02b;}"
+                    <ci:SettingsExpanderItem IconSource="{ci:FluentIconSource &#xe02b;}"
                                                     Content="室外课程课前提醒时间"
                                                     Description="在室外课程的上课前指定时间进行上课提醒。">
-                        <controls2:FASettingsExpanderItem.Footer>
+                        <ci:SettingsExpanderItem.Footer>
                             <controls1:Field Suffix="秒">
-                                <controls2:FANumberBox Maximum="3600" Minimum="0"
+                                <NumericUpDown Maximum="3600" Minimum="0"
                                                      Value="{Binding Settings.OutDoorClassPreparingDeltaTime, Converter={x:Static ci:NotNaNConverter.Instance}}"
-                                                     Width="150" 
-                                                     SpinButtonPlacementMode="Inline"/> 
+                                                     Width="150"/>
                             </controls1:Field>
-                        </controls2:FASettingsExpanderItem.Footer>
-                    </controls2:FASettingsExpanderItem>
+                        </ci:SettingsExpanderItem.Footer>
+                    </ci:SettingsExpanderItem>
                     <!-- 准备上课提醒文字 -->
-                    <controls2:FASettingsExpanderItem >
+                    <ci:SettingsExpanderItem >
                         <ci:Field Label="室内课程准备上课提醒文字"> 
                             <TextBox Text="{Binding Settings.ClassOnPreparingText}"
                                      MinWidth="150"
-                                     Watermark="（禁用）"/>
+                                     PlaceholderText="（禁用）"/>
                         </ci:Field>
-                    </controls2:FASettingsExpanderItem>
+                    </ci:SettingsExpanderItem>
                     <!-- 准备上课遮罩文字 -->
-                    <controls2:FASettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <ci:Field Label="室内课程准备上课遮罩文字">
                             <TextBox Text="{Binding Settings.ClassOnPreparingMaskText}"
                                      MinWidth="150"/>
                         </ci:Field>
-                    </controls2:FASettingsExpanderItem>
+                    </ci:SettingsExpanderItem>
                     <!-- 户外课程准备上课提醒文字 -->
-                    <controls2:FASettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <ci:Field Label="户外课程准备上课提醒文字">
                             <TextBox Text="{Binding Settings.OutdoorClassOnPreparingText}"
                                      MinWidth="150"
-                                     Watermark="（禁用）"/>
+                                     PlaceholderText="（禁用）"/>
                         </ci:Field>
-                    </controls2:FASettingsExpanderItem>
+                    </ci:SettingsExpanderItem>
                     <!-- 户外课程准备上课遮罩文字 -->
-                    <controls2:FASettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <ci:Field Label="户外课程准备上课遮罩文字">
                             <TextBox Text="{Binding Settings.OutdoorClassOnPreparingMaskText}"/>
                         </ci:Field>
-                    </controls2:FASettingsExpanderItem>
-                </controls2:FASettingsExpander>
+                    </ci:SettingsExpanderItem>
+                </ci:SettingsExpander>
                 
                 <!-- 在上课时发出提醒 -->
-                <controls2:FASettingsExpander IconSource="{ci:FluentIconSource &#xe47a;}"
+                <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xe47a;}"
                                             Header="在上课时发出提醒"
                                             Description="在上课时发出醒目提醒，提示已经上课。"
                                             IsExpanded="{Binding Settings.IsClassOnNotificationEnabled, Mode=OneWay}">
-                    <controls2:FASettingsExpander.Footer>
+                    <ci:SettingsExpander.Footer>
                         <ToggleSwitch IsChecked="{Binding Settings.IsClassOnNotificationEnabled, Mode=TwoWay}"/>
-                    </controls2:FASettingsExpander.Footer>
+                    </ci:SettingsExpander.Footer>
                     <!-- 启用语音 -->
-                    <controls2:FASettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <CheckBox Content="启用语音"
                                   IsChecked="{Binding Settings.IsSpeechEnabledOnClassOn}"/>
-                    </controls2:FASettingsExpanderItem>
+                    </ci:SettingsExpanderItem>
                     <!-- 上课遮罩文字 -->
-                    <controls2:FASettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <ci:Field Label="上课遮罩文字">
                             <TextBox Text="{Binding Settings.ClassOnMaskText}"
                                      MinWidth="150"/>
                         </ci:Field>
-                    </controls2:FASettingsExpanderItem>
-                </controls2:FASettingsExpander>
+                    </ci:SettingsExpanderItem>
+                </ci:SettingsExpander>
                 
                 <!-- 在下课时发出提醒 -->
-                <controls2:FASettingsExpander IconSource="{ci:FluentIconSource &#xe4c4;}"
+                <ci:SettingsExpander IconSource="{ci:FluentIconSource &#xe4c4;}"
                                             Header="在下课时发出提醒"
                                             Description="在下课时发出醒目提醒，提示已经下课。"
                                             IsExpanded="{Binding Settings.IsClassOffNotificationEnabled, Mode=OneWay}">
-                    <controls2:FASettingsExpander.Footer>
+                    <ci:SettingsExpander.Footer>
                         <ToggleSwitch IsChecked="{Binding Settings.IsClassOffNotificationEnabled, Mode=TwoWay}"/>
-                    </controls2:FASettingsExpander.Footer>
+                    </ci:SettingsExpander.Footer>
                     <!-- 启用语音 -->
-                    <controls2:FASettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <CheckBox Content="启用语音"
                                   IsChecked="{Binding Settings.IsSpeechEnabledOnClassOff}"/>
-                    </controls2:FASettingsExpanderItem>
+                    </ci:SettingsExpanderItem>
                     <!-- 下课提醒文字 -->
-                    <controls2:FASettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <ci:Field Label="下课提醒文字">
                             <TextBox Text="{Binding Settings.ClassOffOverlayText}"
                                      MinWidth="150"
-                                     Watermark="（禁用）"/>
+                                     PlaceholderText="（禁用）"/>
                         </ci:Field>
-                    </controls2:FASettingsExpanderItem>
-                </controls2:FASettingsExpander>
+                    </ci:SettingsExpanderItem>
+                </ci:SettingsExpander>
                 
-                <controls2:FASettingsExpander Header="课程信息显示"
+                <ci:SettingsExpander Header="课程信息显示"
                                               IconSource="{ci:FluentIconSource {ci:FI ScreenSearchRegular}}"
                                             Description="设置要在即将上课和课间提醒中要显示的课程信息。">
-                    <controls2:FASettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <CheckBox Content="显示课程起止时间"
                                   IsChecked="{Binding Settings.ShowClassTime, Mode=TwoWay}"/>
-                    </controls2:FASettingsExpanderItem>
-                    <controls2:FASettingsExpanderItem>
+                    </ci:SettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <CheckBox Content="显示教师名"
                                   IsChecked="{Binding Settings.ShowTeacherName, Mode=TwoWay}"/>
-                    </controls2:FASettingsExpanderItem>
-                    <controls2:FASettingsExpanderItem>
+                    </ci:SettingsExpanderItem>
+                    <ci:SettingsExpanderItem>
                         <CheckBox Content="显示上课地点"
                                   IsChecked="{Binding Settings.ShowLocation, Mode=TwoWay}"/>
-                    </controls2:FASettingsExpanderItem>
-                </controls2:FASettingsExpander>
+                    </ci:SettingsExpanderItem>
+                </ci:SettingsExpander>
             </StackPanel>
         </ScrollViewer>
     </Grid>

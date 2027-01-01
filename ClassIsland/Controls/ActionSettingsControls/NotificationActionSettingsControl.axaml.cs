@@ -11,7 +11,6 @@
  using ClassIsland.Core.Abstractions.Controls;
   using ClassIsland.Models.Actions;
  using ClassIsland.Views;
- using FluentAvalonia.UI.Controls;
 
  namespace ClassIsland.Controls.ActionSettingsControls;
 

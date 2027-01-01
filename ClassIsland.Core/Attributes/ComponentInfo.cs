@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.Plugin;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Attributes;
 
@@ -27,7 +27,7 @@ public class ComponentInfo : Attribute
     /// 组件图标。组件注册信息由静态集合长期保存，因此每次读取都返回独立图标源，
     /// 避免图标源通过其生成的图标元素保留组件控件所在的视觉树。
     /// </summary>
-    public FAIconSource? IconSource => string.IsNullOrEmpty(_iconExpression)
+    public IconSource? IconSource => string.IsNullOrEmpty(_iconExpression)
         ? null
         : IconExpressionHelper.TryParseOrNull(_iconExpression);
 

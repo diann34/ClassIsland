@@ -1,24 +1,21 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
-        xmlns:core="clr-namespace:FluentAvalonia.Core;assembly=FluentAvalonia">
+        xmlns:ci="http://classisland.tech/schemas/xaml/core">
     <Design.PreviewWith>
         <Border Padding="50" Width="600" Height="300" Background="Black"> 
-            <controls:FATeachingTip Title="Change themes without hassle"
-                                  Classes="sr-accent"
-                                  Subtitle="It's easier than ever to see control samples in both light and dark themes!"
-                                  IconSource="Refresh" IsLightDismissEnabled="False"
-                                  IsOpen="True" HeroContentPlacement="Auto" 
-                                  
-                            core:FAVisualStateHelper.ForcedClassesProperty=":bottom">
-                <controls:FATeachingTip.HeroContent>
+            <ci:TeachingTip Title="Change themes without hassle"
+                            Classes="sr-accent"
+                            Subtitle="It's easier than ever to see control samples in both light and dark themes!"
+                            IconSource="Refresh" IsLightDismissEnabled="False"
+                            IsOpen="True" HeroContentPlacement="Auto">
+                <ci:TeachingTip.HeroContent>
                     <Border Width="100" Height="100" Background="Red" />
-                </controls:FATeachingTip.HeroContent>
-            </controls:FATeachingTip>
+                </ci:TeachingTip.HeroContent>
+            </ci:TeachingTip>
         </Border>
     </Design.PreviewWith>
 
-    <Style Selector="controls|FATeachingTip.sr-accent">
+    <Style Selector="ci|TeachingTip.sr-accent">
         <Style.Resources>
             <ControlTheme x:Key="MyActionButtonTheme" BasedOn="{StaticResource {x:Type Button}}"
                           TargetType="Button">
@@ -199,6 +196,7 @@
 
                                             <Button Name="AlternateCloseButton" Grid.Column="0"
                                                     IsVisible="False"
+                                                    Content="{ci:FluentIcon {x:Static ci:FluentIcons.DismissRegular}}"
                                                     Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                                                     Theme="{StaticResource AlternateCloseButtonStyle}" />
                                             

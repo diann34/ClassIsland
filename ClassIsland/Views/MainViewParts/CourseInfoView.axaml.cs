@@ -13,7 +13,6 @@ using ClassIsland.Extensions;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Models.Profile;
 using ClassIsland.ViewModels.MainViewParts;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views.MainViewParts;
 

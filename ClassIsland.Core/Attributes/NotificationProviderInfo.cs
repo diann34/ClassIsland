@@ -1,7 +1,7 @@
 ﻿namespace ClassIsland.Core.Attributes;
 
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 /// <summary>
 /// 提醒提供方信息
@@ -22,7 +22,7 @@ public class NotificationProviderInfo : Attribute
     /// <summary>
     /// 提醒提供方图标
     /// </summary>
-    public FAIconSource? IconSource { get; } =
+    public IconSource? IconSource { get; } =
         IconExpressionHelper.TryParseOrNull("\ue02a");
 
     /// <summary>

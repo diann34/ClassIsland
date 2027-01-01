@@ -1,13 +1,12 @@
 using Avalonia;
 using ClassIsland.Core.Icons;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls;
 
 /// <summary>
 /// Fluent Icon 图标源
 /// </summary>
-public class FluentIconSource : FAFontIconSource
+public class FluentIconSource : FontIconSource
 {
     public static readonly StyledProperty<FluentIconKind?> IconProperty =
         AvaloniaProperty.Register<FluentIconSource, FluentIconKind?>(nameof(Icon));

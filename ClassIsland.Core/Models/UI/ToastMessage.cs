@@ -1,5 +1,5 @@
+using ClassIsland.Core.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Models.UI;
 
@@ -11,7 +11,7 @@ public class ToastMessage : ObservableRecipient
     private bool _isOpen = true;
     private string _message = "";
     private string _title = "";
-    private FAInfoBarSeverity _severity = FAInfoBarSeverity.Informational;
+    private InfoBarSeverity _severity = InfoBarSeverity.Informational;
     private object? _actionContent;
 
     /// <summary>
@@ -60,7 +60,7 @@ public class ToastMessage : ObservableRecipient
     /// <summary>
     /// 消息重要程度
     /// </summary>
-    public FAInfoBarSeverity Severity
+    public InfoBarSeverity Severity
     {
         get => _severity;
         init => SetProperty(ref _severity, value);

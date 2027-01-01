@@ -22,8 +22,6 @@ using ClassIsland.Core.Enums;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Platforms.Abstraction;
 using ClassIsland.Shared;
-using FluentAvalonia.UI.Controls;
-using FluentAvalonia.UI.Data;
 using ReactiveUI;
 
 namespace ClassIsland.Views.SettingPages;

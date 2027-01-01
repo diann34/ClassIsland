@@ -8,7 +8,7 @@
         x:Class="ClassIsland.Views.TutorialControllerWindow"
         Title="教程控制窗口"
         ShowInTaskbar="False"
-        SystemDecorations="BorderOnly"
+        WindowDecorations="BorderOnly"
         TransparencyLevelHint="AcrylicBlur, Transparent"
         SizeToContent="WidthAndHeight"
         d:DataContext="{d:DesignInstance views:TutorialControllerWindow}"

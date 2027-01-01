@@ -8,7 +8,6 @@ using Avalonia.Platform;
 using ClassIsland.Core.Controls;
 using ClassIsland.Core.Extensions;
 using ClassIsland.Core.Extensions.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views.WelcomePages;
 
@@ -22,7 +21,7 @@ public partial class LicensePage : UserControl
     private async void ButtonShowOssLicense_OnClick(object? sender, RoutedEventArgs e)
     {
         var license = await AssetLoader.ReadAllTextAsync(new Uri("avares://ClassIsland/Assets/LICENSE.txt"));
-        await new FAContentDialog()
+        await new ContentDialog()
         {
             Title = "开放源代码许可",
             Content = new TextBlock()
@@ -30,7 +29,7 @@ public partial class LicensePage : UserControl
                 Text = license
             },
             PrimaryButtonText = "关闭",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto();
     }
 

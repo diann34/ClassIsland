@@ -3,7 +3,6 @@ using Avalonia.Interactivity;
 using ClassIsland.Core;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Services;
-using FluentAvalonia.UI.Controls;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -19,7 +18,7 @@ namespace ClassIsland.Views.RecoveryPages;
 /// </summary>
 public partial class HomePage : UserControl
 {
-    public FAFrame? MainFrame { get; init; }
+    public TransitioningContentControl? MainFrame { get; init; }
 
     public HomePage()
     {

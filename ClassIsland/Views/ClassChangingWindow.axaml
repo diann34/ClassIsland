@@ -11,7 +11,6 @@
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
         xmlns:converters="clr-namespace:ClassIsland.Converters"
         xmlns:system="clr-namespace:System;assembly=System.Runtime"
-        xmlns:controls2="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
         xmlns:profile="clr-namespace:ClassIsland.Shared.Models.Profile;assembly=ClassIsland.Shared"
         mc:Ignorable="d"
         Header="换课"

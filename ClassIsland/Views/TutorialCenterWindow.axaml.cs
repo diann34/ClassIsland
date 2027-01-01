@@ -10,8 +10,6 @@ using ClassIsland.Services;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels;
 using CommunityToolkit.Mvvm.Input;
-using FluentAvalonia.UI.Controls;
-using FluentAvalonia.UI.Windowing;
 using Sentry;
 
 namespace ClassIsland.Views;

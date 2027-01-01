@@ -1,16 +1,15 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls;
 
 public class Thing : TemplatedControl
 {
-    public static readonly StyledProperty<FAIconSource> IconSourceProperty = AvaloniaProperty.Register<Thing, FAIconSource>(
+    public static readonly StyledProperty<IconSource> IconSourceProperty = AvaloniaProperty.Register<Thing, IconSource>(
         nameof(IconSource));
 
-    public FAIconSource IconSource
+    public IconSource IconSource
     {
         get => GetValue(IconSourceProperty);
         set => SetValue(IconSourceProperty, value);

@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -12,7 +13,6 @@ using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Services;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels.SettingsPages;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Views.SettingPages;
 
@@ -35,16 +35,16 @@ public partial class RefreshingSettingsPage : SettingsPageBase
 
     private async void SettingsExpanderItemResetOnboardingMessages_OnClick(object? sender, RoutedEventArgs e)
     {
-        var dialog = new FAContentDialog()
+        var dialog = new ContentDialog()
         {
             Title = "重置迎新消息设置",
             Content = "确定要重置迎新消息设置吗？此操作不可撤销！",
             PrimaryButtonText = "重置",
-            DefaultButton = FAContentDialogButton.Primary,
+            DefaultButton = ContentDialogButton.Primary,
             SecondaryButtonText = "取消"
         };
         var r = await dialog.ShowAsyncAuto(TopLevel.GetTopLevel(this));
-        if (r != FAContentDialogResult.Primary)
+        if (r != ContentDialogResult.Primary)
         {
             return;
         }

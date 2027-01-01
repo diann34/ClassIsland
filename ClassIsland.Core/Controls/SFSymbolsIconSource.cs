@@ -1,11 +1,9 @@
-using FluentAvalonia.UI.Controls;
-
 namespace ClassIsland.Core.Controls;
 
 /// <summary>
 /// SF Symbols 图标源
 /// </summary>
-public class SFSymbolsIconSource : FAFontIconSource
+public class SFSymbolsIconSource : FontIconSource
 {
     public SFSymbolsIconSource()
     {

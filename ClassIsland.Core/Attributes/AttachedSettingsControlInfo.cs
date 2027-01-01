@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
+using ClassIsland.Core.Controls;
 using ClassIsland.Core.Enums;
 using ClassIsland.Core.Helpers.UI;
-using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Attributes;
 
@@ -31,7 +31,7 @@ public class AttachedSettingsControlInfo(
     /// 附加设置图标。注册信息由静态集合长期保存，因此每次读取都返回独立图标源，
     /// 避免图标源通过其生成的图标元素保留设置控件所在的视觉树。
     /// </summary>
-    public FAIconSource? IconSource => IconExpressionHelper.TryParseOrNull(_iconExpression);
+    public IconSource? IconSource => IconExpressionHelper.TryParseOrNull(_iconExpression);
 
     /// <summary>
     /// 是否具有开关状态

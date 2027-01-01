@@ -3,7 +3,6 @@
         xmlns:controls1="clr-namespace:ClassIsland.Controls.EditMode;assembly=ClassIsland"
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
         xmlns:components="clr-namespace:ClassIsland.Core.Models.Components;assembly=ClassIsland.Core"
-        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
         xmlns:behaviors="using:ClassIsland.Behaviors"
         xmlns:controls2="using:ClassIsland.Controls"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -27,7 +26,7 @@
                         BorderBrush="{DynamicResource SurfaceStrokeColorDefaultBrush}"
                         BorderThickness="1">
                     <StackPanel Orientation="Horizontal" Spacing="4">
-                        <controls:FAIconSourceElement IconSource="{Binding ComponentSettings.AssociatedComponentInfo.IconSource}"
+                        <ci:IconSourceElement IconSource="{Binding ComponentSettings.AssociatedComponentInfo.IconSource}"
                                                     VerticalAlignment="Center" Height="16" Width="16"
                                                     ClipToBounds="False"
                                                     TextElement.FontSize="16"
@@ -107,7 +106,7 @@
                                                     BorderThickness="1">
                                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="4 0 0 0">
-                                                        <controls:FAIconSourceElement
+                                                        <ci:IconSourceElement
                                                             IconSource="{Binding AssociatedComponentInfo.IconSource}"
                                                             VerticalAlignment="Center" Height="16" Width="16"
                                                             ClipToBounds="False"
@@ -159,7 +158,7 @@
                                                                                     x:DataType="attributes:ComponentInfo">
                                                                                 <Template>
                                                                                     <Border>
-                                                                                        <controls:FAIconSourceElement
+                                                                                        <ci:IconSourceElement
                                                                                             IconSource="{Binding IconSource}"
                                                                                             Height="14" Width="14"
                                                                                             TextElement.FontSize="14"

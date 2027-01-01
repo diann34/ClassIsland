@@ -1,3 +1,4 @@
+using ClassIsland.Core.Controls;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -37,7 +38,6 @@ using ClassIsland.Shared.Helpers;
 using ClassIsland.Shared.Models.Notification;
 using ClassIsland.Shared.Models.Profile;
 using ClassIsland.ViewModels;
-using FluentAvalonia.UI.Controls;
 using IniParser;
 using IniParser.Model;
 using Microsoft.Extensions.Logging;
@@ -117,15 +117,15 @@ public partial class DataTransferPage : UserControl
 
     private async Task BeginPerformClassIslandImport()
     {
-        var r = await new FAContentDialog()
+        var r = await new ContentDialog()
         {
             Title = "重启以继续",
             Content = "应用需要重启以继续导入操作，要重启以继续导入吗？",
             PrimaryButtonText = "重启并继续",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
-        if (r != FAContentDialogResult.Primary)
+        if (r != ContentDialogResult.Primary)
         {
             return;
         }
@@ -295,15 +295,15 @@ public partial class DataTransferPage : UserControl
     
     private async Task BeginPerformClassIsland2Import()
     {
-        var r = await new FAContentDialog()
+        var r = await new ContentDialog()
         {
             Title = "重启以继续",
             Content = "应用需要重启以继续导入操作，要重启以继续导入吗？",
             PrimaryButtonText = "重启并继续",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
-        if (r != FAContentDialogResult.Primary)
+        if (r != ContentDialogResult.Primary)
         {
             return;
         }
@@ -735,15 +735,15 @@ public partial class DataTransferPage : UserControl
         {
             return;
         }
-        var r = await new FAContentDialog()
+        var r = await new ContentDialog()
         {
             Title = "重启以继续",
             Content = "应用需要重启以完全应用导入操作，要继续吗？",
             PrimaryButtonText = "重启并继续",
             SecondaryButtonText = "取消",
-            DefaultButton = FAContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Primary
         }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
-        if (r != FAContentDialogResult.Primary)
+        if (r != ContentDialogResult.Primary)
         {
             return;
         }
